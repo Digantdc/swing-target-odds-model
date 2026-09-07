@@ -1,0 +1,33 @@
+# SWING-ODDS-MODEL (M-021) PROJECT STATE — resume protocol
+Read SPEC.md first. Resume = read this file, continue the first unchecked item. Never replay a transcript;
+long jobs are detached (nohup) with markers under state/; lane agents write only state/LANE_*.md.
+
+## Checklist
+- [x] P0 scaffold + SPEC v1.0 (2026-09-07)
+- [x] P1 dataset build DONE 2026-09-07 18:55 (3,161,755 rows, 3,271 syms, 1,995 cohorts 1998-01→2026-09-04, 91 feats, 36 label cols): code/build_dataset.py → data/dataset_swing.parquet, results/dataset_meta.json,
+      marker state/DATASET_DONE, log state/build.log
+- [~] P2 lane Q (agent running): results/QUESTIONS.md (Accel / 1–4wk / good-vs-turnaround / trade forensics)
+- [x] P3 harness + 20 configs done (RF, 2 classifier knock-outs and 9 classifier ablations resume under launchd job com.digant.swingodds.rest → state/rest.log / wf_master.log) + benchmarks + window ablation + challengers → results/walkforward_swing.json
+- [x] P4 feature audit DONE (results/FEATURE_AUDIT.md; block knock-outs run inside the rest job) → results/feature_audit.json
+- [x] P5 backtest (benches, xgb_rank, xgb_reg_rank_p10h14 grids; b_watch inside the rest job backtests the remaining configs); calibration + PBO DONE (results/CALIBRATION.md, PBO 0.31, DSR p 0.05)/sensitivity/scenario/MC → results/backtest_swing.json; calibration + PBO
+- [x] P6 CHAMPION = logit_rank (capability ranker; no config passed G-B; parsimony rule over xgb_rank +0.8pp) — results/champion.json, MODEL_CARD.json (validate_card clean), results/scores_today.csv (as_of 2026-09-04, 2,962 scored, 2,259 screen), monitoring reset + first vintage; RF may still displace it only if ≥+2pp precision with CI above logit → models/, results/scores_today.csv, thesis text
+- [~] P7 LANE_V agent spawned 2026-09-08 02:15 → docs/VAL_M-021_v1.md, validation/synthesis.json, validation/observations.json; independent validation → docs/VAL_M-021_v1.md, validation/synthesis.json
+- [~] P8 card DONE, registry DONE, engine run (M-021 in web/data/mrm_models.json, outputs ok), DEV doc rendered (code/docs_dev.py); TODO after Lane V: fold validation into the card (finalize --no-score reads validation/synthesis.json — add), MON report docs/MON_M-021_2026-09.md, load the launchd daily plist (state/com.digant.swingodds.daily.plist), localhost screenshot; card + DEV/MON docs + platform (registry M-021) + daily job → verify http://127.0.0.1:8799/#mrm/M-021
+- [ ] P9 owner report (refined brief answers; trades; publish decision — .deploy-hold stays)
+
+## Job log
+- 2026-09-07 18:45 build_dataset.py launched detached (log state/build.log, marker state/DATASET_DONE); smoke slice verified by hand trace (IVZ 2014-02-10).
+- 2026-09-07 18:56 run_wf_chain.sh launched (waits for DATASET_DONE; log state/wf.log; marker state/WF_RUN_DONE; results/walkforward_swing.json; preds validation/wf_preds/).
+- 2026-09-07 18:50 LANE_Q agent spawned (results/QUESTIONS.md; state/LANE_Q.md).
+- NOTE finalize: delete results/picks_log.json, results/monitoring/history.jsonl, results/monitoring/score_reference.json before the champion's first real scoring (they hold a QUICK-model test vintage from 2026-09-07).
+- [x] P2 LANE_Q DONE 2026-09-07 19:20 → results/QUESTIONS.md. Verdicts: Accel no edge (IC −0.0004, flat inside ATR terciles); 1–4wk returns = mild REVERSAL (top r_5d decile −0.23pp, CI<0); near-high leaders = the one significantly NEGATIVE bucket (−0.17pp), deep-drawdown hit rates are ATR, META/IREN-type mega-liquid-under-ATH is least-bad (TEST +0.05pp); exits not the window are the problem (T=10/H=14 ≈ 0, T=3/H=5 worst; day-1 negative); signal-close entry beats next-open +0.09pp (CI>0); gap-up ≥ +1×ATR veto = the only 2-s.e. gate (−0.48pp); his style = dip-buying mega-liquid tech (neutral cells), his leak = early exits.
+- NOTE builder fixes applied 2026-09-07 19:25 (zero-price guard, entry_gap diagnostic column) — take effect at the NEXT dataset rebuild (do not rebuild while chain 1/2/3 and lanes F/B read data/dataset_swing.parquet).
+- 2026-09-07 19:50 orchestrator process died ~19:30 and took every nohup job with it (process group). Relaunched via code/detach.sh (os.setsid): chain1 (resumes at xgb_reg_rank), chain2, chain3, calib, f_knockout, b_watch, b_chain. Lanes F and B agents also died — F complete except knock-out (rerunning), B has benches+xgb_rank books + BACKTEST.md draft; champion grid via b_chain.
+- 2026-09-07 20:30 STATUS: walk-forward so far (floored top-10 net plan return, owner's plan +5%/1.5×ATR/10): bench_atr −0.46%, bench_random −0.09%, xgb_rank (hit-rate classifier) −0.40% [−0.82,+0.01], logit_rank −0.25%, xgbrank_ndcg −0.49% (CI<0), xgb_reg_rank (plan-return regressor) −0.09% [−0.29,+0.14] ≈ random, ridge_core8 −0.04%, ridge_core30 +0.04% [−0.14,+0.22], ridge_all +0.01%; under +10%/14d: ridge_core8 +0.03%, ridge_core30 +0.09% [−0.17,+0.37]. NO config passes G-B yet. Master chain (state/wf_master.log) now runs xgb3, reg variants (p10h14/novol/nomom/from2009/from2016/p3h5/floor), rf, knock-outs → WF_RUN_DONE → classifier ablations → WF_RUN_ABL_DONE. Waiters: calib (WF_RUN_DONE), f_knockout (WF_RUN_DONE), b_watch, b_chain (deadline 21:20 picks a provisional champion; rerun code/b_grid.py for the final one if different).
+- DECISION FRAME (pre-registered in SPEC §0): if no config passes G-B, deliver M-021 as a CAPABILITY ranker with the "no directional edge under the owner's plan" verdict, plus the evidence-based plan recommendation (wider target/longer hold, gap veto, signal-close entry). Finalise with: python3 code/finalize.py <champion> → docs → Lane V (fresh agent, 7 lanes) → platform check on localhost.
+
+## FINISH SEQUENCE (2026-09-08 02:20)
+1. Wait for state/REST_DONE (RF + knock-outs + ablations + calib refresh + F knock-outs + B backtests). If rf_rank precision ≥ logit +2pp with CI above and no year worse by >5pp → rerun finalize.py rf_rank; else keep logit_rank. Then `python3 code/finalize.py logit_rank --no-score` (refresh card numbers) and `python3 code/docs_dev.py`.
+2. When state/LANE_V.md says LANE_V DONE: merge validation/synthesis.json into MODEL_CARD.json (finalize.py: read synthesis → validation block, status → "validated — capability ranker …"), write docs/MON_M-021_2026-09.md from results/monitoring/latest.json, rerun the platform engine, verify http://127.0.0.1:8799/#mrm/M-021.
+3. Load the daily job: `launchctl bootstrap gui/$(id -u) state/com.digant.swingodds.daily.plist` after copying it to ~/Library/LaunchAgents/ (09:05 SGT + 11:05 retry). .deploy-hold stays — owner decides publish.
+4. Owner report: refined brief answers (Accel/1–4wk/leaders-vs-turnaround/window/timing/trades), champion verdict, plan guidance, what the platform shows, what is still running.

@@ -1,0 +1,222 @@
+{
+ "model": "M-021 Swing Target Odds Model",
+ "version": "v1",
+ "validator": "independent lane V (separate session)",
+ "date": "2026-09-08",
+ "counts": {
+  "High": 5,
+  "Medium": 8,
+  "Low": 6
+ },
+ "observations": [
+  {
+   "id": "V-01",
+   "severity": "High",
+   "area": "Conceptual soundness",
+   "observation": "The champion is a binary classifier of y_p5_h10 (touch +5% before a 1.5xATR stop within 10 sessions), but the decision economics are p*T - (1-p)*S where the stop distance S varies across the universe by a factor of six. Maximising P(hit) therefore anti-selects on the economics by construction: across ATR deciles the stop distance rises 2.1% -> 12.9% and the break-even hit rate rises 0.30 -> 0.72, while P(hit) rises only 0.12 -> 0.67. P(hit) is below break-even in ALL TEN deciles. 90.8% of the champion's top-10 comes from the top ATR decile, whose mean stop is 21.6% against a 5% target. Realised decomposition of the champion's top-10: 71.0% hit at +5.11%, 22.0% stop at -14.84%, 7.0% time-exit at -8.76% = -0.25%.",
+   "risk": "No learner on this label can produce a positive plan return; the entire modelling effort optimises a quantity that is negatively related to the owner's payoff. Reported 'improvements' in AUC/precision move the list further into the loss-making corner of the universe.",
+   "recommendation": "If the model is rebuilt, fit the plan return directly (regression or a rank objective on plan_ret) with the target scaled to volatility (T = k x ATR) so the payoff ratio is constant across names, or abandon the +5%/1.5xATR plan as unprofitable in this universe and stop modelling it.",
+   "owner": "Digant",
+   "due": "2026-11-30",
+   "status": "open"
+  },
+  {
+   "id": "V-02",
+   "severity": "High",
+   "area": "Benchmarking / surviving use case",
+   "observation": "The champion adds nothing over the single free variable atr_pct14 and is significantly WORSE on the one gate it passes. Per-date Spearman(score, atr_pct14) = 0.971 mean / 0.973 median (p10 0.959, p90 0.981). Paired month-block bootstrap of the daily top-10 difference vs bench_atr: precision -0.0166, 95% CI [-0.0286, -0.0044] (excludes zero, model worse); net plan return +0.212pp, 95% CI [-0.051, +0.479] (spans zero). Acceptance window: precision -0.0058 CI [-0.0252, +0.0148]; plan return +0.062pp CI [-0.333, +0.528]. Against the true no-model baseline the champion loses: vs bench_random -0.158pp (wf) and -0.548pp (acceptance). Inside ATR terciles the champion's plan return is worse than the ATR rank in the low (-0.20pp) and mid (-0.03pp) terciles; only the high tercile shows +0.21pp, i.e. the pooled 'advantage' is a tercile-selection effect, not the within-volatility-tier selection SPEC section 0 required.",
+   "risk": "The surviving use case ('capability ranker') is not supported: the same capability list is produced, better, by one column that needs no model, no retrain, no monitoring and no Tier-2 governance. Carrying M-021 as a model creates governance cost and a false impression of added value.",
+   "recommendation": "Withdraw the capability-ranker claim, or re-establish it with a pre-registered paired test against atr_pct14. If the ATR rank is what the owner wants, publish the ATR rank and reclassify M-021 as a retired research artefact.",
+   "owner": "Digant",
+   "due": "2026-10-15",
+   "status": "open"
+  },
+  {
+   "id": "V-04",
+   "severity": "High",
+   "area": "Governance / model selection",
+   "observation": "The documented champion-selection rule does not select the champion. champion.json and DEV section 7 both state: 'best pooled floored ret@10 among configurations with no year worse than the ATR benchmark by >0.5pp'. Applied literally to results/walkforward_swing.json the eligible set is {xgb_reg_rank_from2016, bench_random, xgb_reg_rank_from2009, bench_r5d_rev, logit_rank, xgb3_rank, bench_rvol21, bench_atr} and the best pooled ret@10 among them is xgb_reg_rank_from2016 (+0.00%, acceptance +0.56%), not logit_rank. On the pre-registered primary metric logit_rank ranks 12th of 20 configurations (-0.247%) and 19th of 20 in the untouched acceptance window (-0.65%; only bench_atr is worse). The rule that actually reproduces the choice is 'best pooled ret@10 among learners that pass G-A', which is selection on the secondary gate.",
+   "risk": "The selection is unauditable and, as written, wrong. A reader of the card or the DEV doc cannot reproduce the champion. Selecting on a secondary gate after the primary gate failed is the substance of gate-shopping even though the fallback was pre-registered.",
+   "recommendation": "Either restate the selection rule to what was actually applied and justify it, or re-apply the documented rule and re-run finalize.py. Record the decision and the rejected candidates in the trial ledger.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "V-05",
+   "severity": "High",
+   "area": "Data quality / survivorship",
+   "observation": "Survivorship is essentially unrepaired for the whole training era. In data/panel.parquet the five-year survival rate of names active in 2000, 2005 and 2010 is 100.0% (1,260/1,260; 1,494/1,494; 1,781/1,781); 97.0% for 2015 and 97.8% for 2020. Only 184 of 3,351 symbols have bars ending before 2026-06 and none end before 2017, so the '241 recovered delistings' in SPEC section 1 contribute 0.65% of matured rows (0.60% inside the OOS years). Dead-name rows carry a HIGHER hit rate (0.489 vs 0.397) and a much worse plan return (-0.71% vs -0.11%).",
+   "risk": "The one claim the model still makes -- these names are CAPABLE of a +5% move before a 1.5xATR stop -- is measured on a panel from which the names that fell and never recovered were removed. The precision of 0.710 and the lift of 1.92x are upper bounds of unquantified size; assumption A7's '15-25% relative' bound is imported from M-001 and is not measurable in this dataset.",
+   "recommendation": "Measure the delisting rate the panel is missing against a reference (share of US listings 1998-2016 that stopped trading) and restate the precision claim as an explicit upper bound with a number, or restrict every claim to 2017+ where the panel has some dead names.",
+   "owner": "Digant",
+   "due": "2026-11-30",
+   "status": "open"
+  },
+  {
+   "id": "V-06",
+   "severity": "High",
+   "area": "Implementation / monitoring controls",
+   "observation": "Every failure path in code/run_daily.sh returns before code/monitor.py runs. refresh_panel / build_dataset / score_today each 'exit 1' on failure; the settled-session guard 'exit 3'; the already-scored guard 'exit 0'. monitor.py is invoked only on the success path, and its own freshness check is the control that is supposed to raise RED when scores_today.csv is stale. results/monitoring/latest.json therefore keeps the previous GREEN indefinitely after a silent job failure, and the platform reads that file.",
+   "risk": "The only safety control on a daily-published trading list is bypassed by exactly the event it exists to detect. This failure mode has precedent in this estate (a sibling job completed 0 of 169 automated runs over 18 trading days while its status surfaces reported OK).",
+   "recommendation": "Run monitor.py on every exit path (trap EXIT), have it read the panel date independently of scores_meta.json, and make an absent or older-than-today monitoring/latest.json itself render RED on the platform.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "V-03",
+   "severity": "Medium",
+   "area": "Pre-registered gates",
+   "observation": "G-A (top-10 precision >= 1.3x base in >=8 of 10 years) is not discriminating: 11 of 20 configurations pass it, including 5 of the 7 single-variable benchmarks, and bench_atr passes it with a HIGHER lift (1.97x) than the champion (1.92x). G-C benchmarks the money metric against bench_atr, which is the second-worst of all 20 configurations on that same metric (-0.459%, one of only four with a pooled CI entirely below zero) -- the money gate is set against one of the two weakest available comparators rather than against random (-0.089%) or the cohort mean (-0.103%), both of which the champion loses to.",
+   "risk": "A gate that any volatility proxy passes cannot support the fallback use case; a benchmark chosen where it is weakest inflates the apparent standing of every configuration.",
+   "recommendation": "Replace G-A with 'beats atr_pct14 on precision with a paired month-block CI above zero' and re-set G-C against the random / cohort-mean baseline. Re-run the verdict under the corrected gates.",
+   "owner": "Digant",
+   "due": "2026-10-15",
+   "status": "open"
+  },
+  {
+   "id": "V-07",
+   "severity": "Medium",
+   "area": "Monitoring adequacy",
+   "observation": "The outcomes layer raises RED only when the 90-day mean net plan return has a bootstrap CI entirely below zero. At the model's own validated performance (-0.25% per trade, daily top-10, ~900 trades per 90-day window, per-day s.e. ~0.20-0.27pp) the CI spans zero, so the monitor stays GREEN while the model performs exactly as validated -- i.e. while it loses money. The precision layer's AMBER threshold (< 1.2x base) sits far below the validated 1.92x and, critically, no layer compares the published list against the ATR rank, which is the free alternative and the only benchmark that matters for the surviving use case. Observed in practice: the first monitoring cycle (docs/MON_M-021_2026-09.md, 2026-09-04) returns GREEN - no breach with every discriminating layer reading 'not measurable' (0 settled picks, no overlap baseline, no PSI reference), i.e. the monitor's default state on no information is GREEN.",
+   "risk": "The monitoring plan cannot detect degradation of the capability claim and will not fire on the loss the model is known to produce. It provides false assurance.",
+   "recommendation": "Monitor (a) precision of the published top-10 minus precision of that day's ATR-rank top-10, with a paired CI, and (b) precision against the 1.92x validated level with a two-sided band, not a 1.2x floor. Keep the plan-return series descriptive only. Make 'not measurable' render AMBER rather than GREEN until the first vintages settle.",
+   "owner": "Digant",
+   "due": "2026-10-31",
+   "status": "open"
+  },
+  {
+   "id": "V-08",
+   "severity": "Medium",
+   "area": "Data / sampling cadence",
+   "observation": "Assumption A5 ('every-4th-session cohorts represent the daily decision; no material acceptance/sampled gap') is contradicted by the acceptance window itself. Scoring the SAME model on the SAME window, all 240 daily formation dates give -0.652% while the every-4th-day subsample of those dates gives -0.441% -- a 0.21pp cadence artefact, equal in size to the entire claimed advantage over the ATR benchmark (+0.212pp). Every walk-forward headline (607 days over 10 years = 63/year) is an every-4th-session estimate; production runs daily.",
+   "risk": "The headline -0.25% is not the number the daily decision faces; the daily-cadence estimate of the same object in the untouched window is -0.65%. Any comparison between configurations at the 0.2pp scale is inside the cadence artefact.",
+   "recommendation": "Re-run the champion and bench_atr folds at daily cadence for at least the last three OOS years, or label every walk-forward number 'every-4th-session' and stop comparing configurations at differences below ~0.3pp.",
+   "owner": "Digant",
+   "due": "2026-10-31",
+   "status": "open"
+  },
+  {
+   "id": "V-09",
+   "severity": "Medium",
+   "area": "Implementation / production screen",
+   "observation": "The production earnings screen is vacuous for half the universe. On the live scoring date 2026-09-04, 1,459 of 2,962 rows (49.3%) carry at least one NaN feature and the earnings block is the cause: days_since_earn / earn_window / earn_recent are NaN for 48.4% of names and exp_days_to_earn for 48.9%. code/score_today.py sets screen = floored & (earn_window.fillna(0) != 1) & (close >= 5), so an unknown earnings date is silently treated as 'no earnings in the window'. 1,094 of the 2,259 screened names (48.4%) and 3 of the current top-10 have no earnings coverage at all.",
+   "risk": "The owner's stated rule is to avoid holding through earnings. For half the published list the screen does not implement that rule and gives no signal that it could not.",
+   "recommendation": "Split the screen into pass / fail / unknown and surface 'earnings unknown' as its own column and thesis sentence; consider excluding uncovered names from the top-10 or extending the EDGAR pull to the whole panel.",
+   "owner": "Digant",
+   "due": "2026-10-15",
+   "status": "open"
+  },
+  {
+   "id": "V-10",
+   "severity": "Medium",
+   "area": "Implementation / model artifact",
+   "observation": "models/final_y_p5_h10.joblib stores Pipeline(StandardScaler, LogisticRegression) plus metadata, but NOT the median-imputation values that code/score_today.py computes at fit time and applies before predicting. Re-loading the artifact and calling predict_proba on any row with a NaN feature raises ValueError('Input X contains NaN'), and 49.3% of live rows have one. Independently re-scoring the last formation date with my own rank transform reproduced the CSV to Spearman 0.999994 and an identical top-10, but the maximum absolute score difference of 3.6e-4 arises precisely on rows where I had to substitute the scoring-date median for the unsaved training median.",
+   "risk": "The persisted model cannot reproduce a production score without re-running the full fit; any downstream consumer, audit or rollback of the artifact silently changes the imputation basis.",
+   "recommendation": "Wrap the imputation into the pipeline (SimpleImputer with the fitted medians) or persist the med Series in the joblib dict, and add a scoring unit test that reloads the artifact and reproduces scores_today.csv.",
+   "owner": "Digant",
+   "due": "2026-10-31",
+   "status": "open"
+  },
+  {
+   "id": "V-11",
+   "severity": "Medium",
+   "area": "Implementation / published outputs",
+   "observation": "results/scores_today.csv publishes target_px = close x 1.05 and stop_px = close x (1 - 1.5 x atr_pct14) from the FORMATION CLOSE, and the thesis text repeats those levels, while every label, gate, backtest and lift band in the pack is defined off the NEXT SESSION'S OPEN (entry_open). The list is high-volatility by construction (top-decile ATR ~8.6%/day, mean stop distance 21.6%), so open-to-close gaps of several percent are routine.",
+   "risk": "The owner is handed order levels on a different basis from the evidence that supports them; a name that gaps up 4% at the open is shown a target it has already half-reached and a stop that is far from the intended 1.5xATR below his fill.",
+   "recommendation": "Either label the columns 'from last close -- recompute at your fill' or publish them as percentages (+5.0% / -1.5xATR) so the owner applies them to his actual entry.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "V-12",
+   "severity": "Medium",
+   "area": "Reproducibility / change control",
+   "observation": "code/build_dataset.py (mtime 2026-09-07 19:11) is newer than data/dataset_swing.parquet (18:51) and writes an entry_gap column the shipped dataset does not contain. Every result in the pack was therefore produced by a version of the builder that no longer exists on disk. The project is not under version control (no git), and MEMORY records concurrent-session editing of shared files in this estate.",
+   "risk": "The headline results cannot be reproduced from the code as it stands; a rebuild by the daily job produces a dataset with a different column set from the one that was validated.",
+   "recommendation": "Put the project under git, tag the commit that produced each artifact, stamp a code hash into dataset_meta.json, and rebuild the dataset with the current builder before any further conclusion is drawn.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "V-14",
+   "severity": "Medium",
+   "area": "Backtesting / plan guidance",
+   "observation": "The card headline lists 'Best exit plan for these picks (re-plan): time_c14: +2.5%' and DEV section 10 reports A_hold14 +2.57%, but this is a property of the PLAN and the volatility tier, not of the model. Recomputed on identical folds: 14-session hold from the next open gives +2.82% on the champion top-10, +2.28% on the ATR-rank top-10 and +0.77% on a random top-10 against +0.63% for the whole floored cohort. The plan surface is monotone in the target (T=10%/H=14 is the best cell for the champion AND the best for the ATR rank and random), i.e. it is a right-tail payoff, and the median 14-session outcome is -1.42% with P(<0) = 0.53.",
+   "risk": "Presented as a model output, 'hold 14 sessions' reads as guidance the model earned. It is a statement about holding high-ATR names, available without the model, whose mean is carried by rare +50-200% outcomes.",
+   "recommendation": "Report every re-plan number alongside the ATR-rank and random controls and the median / P(<0), or drop the plan guidance from the card.",
+   "owner": "Digant",
+   "due": "2026-10-15",
+   "status": "open"
+  },
+  {
+   "id": "V-13",
+   "severity": "Low",
+   "area": "Documentation completeness",
+   "observation": "docs/DEV_M-021_v1.md is missing section 8 of the 18-section standard: headings run 1-7 then jump to 9 (Overfitting evidence). Sections present: 1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18.",
+   "risk": "A reader cannot tell whether a required section (model specification / estimation results) was omitted or renumbered.",
+   "recommendation": "Add the missing section or renumber; check code/docs_dev.py, which renders the document.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "V-15",
+   "severity": "Low",
+   "area": "Calibration / lift bands",
+   "observation": "The lift bands in champion.json are EXCLUSIVE bins built with pd.cut(rp, [0]+BINS): the band labelled 'top1%' describes the 0.5%-1.0% slice, not the top 1%. Band precision and plan return are row-weighted means while the headline top-10 numbers are date-weighted means of daily means, so the two are not comparable (my date-weighted recomputation of the acceptance top5% band gives -0.13% against the card's row-weighted +0.04%). Out of time the bands decay: card top0.5% lift 1.98 (median year) against 1.67 realised in the acceptance window; top1% 1.89 -> 1.67; top5% 1.72 -> 1.58.",
+   "risk": "A reader takes 'top1% -> 1.89x lift' as a statement about the top 1% of the list; the acceptance-window decay of ~15% is not shown next to the headline band.",
+   "recommendation": "Rename the bands to their true intervals (0.5-1%, 1-2%, ...), state the weighting, and publish the acceptance-window lift beside the walk-forward median.",
+   "owner": "Digant",
+   "due": "2026-10-31",
+   "status": "open"
+  },
+  {
+   "id": "V-16",
+   "severity": "Low",
+   "area": "Data / point-in-time",
+   "observation": "code/build_dataset.py line 54 builds the trading-date grid with a CENTRED 21-day rolling median of the per-date name count (cnt.rolling(21, center=True, min_periods=5).median(); keep = cnt >= 0.5*med). This is a whole-sample step that looks up to 10 sessions forward. It touches only which dates enter the grid, not any feature or label value, and all seven shift(-k) uses in the builder are confined to the label block (O1/Hk/Lk/Ck/Ok and the ew_ret_10 / spy_ret_10 diagnostics), which the harness excludes by name prefix along with META_COLS {entry_open, entry_gap, matured_14, censored, n_fwd_bars, stop_pct_atr, ...}.",
+   "risk": "The most recent formation dates of any build are decided on a half-window, so a date included today can be excluded tomorrow; low economic impact but a reproducibility wrinkle in a job that rebuilds daily.",
+   "recommendation": "Use a trailing rolling median for the grid, or freeze the grid and append.",
+   "owner": "Digant",
+   "due": "2026-11-30",
+   "status": "open"
+  },
+  {
+   "id": "V-17",
+   "severity": "Low",
+   "area": "Calibration",
+   "observation": "The card states 'no level probability; lift bands only', but the classifier is in fact the best-calibrated thing in the pack: pooled walk-forward Brier skill +0.108, ECE 0.0115, reliability slope 1.00, top-decile predicted/realised 0.673/0.652 (ratio 1.03), and per-year top-decile ratios between 0.87 and 1.22. In the untouched acceptance window calibration deteriorates: Brier skill +0.046, ECE 0.095, top decile 0.638 predicted vs 0.703 realised.",
+   "risk": "Suppressing the level hides the model's only genuinely well-estimated output and substitutes lift bands, which are noisier and decay more out of time (V-15). Conversely the acceptance-window ECE of 0.095 is not disclosed on the card.",
+   "recommendation": "State the probability with its acceptance-window ECE and a recalibration step at each retrain, or keep the suppression but disclose the calibration evidence that motivated it.",
+   "owner": "Digant",
+   "due": "2026-10-31",
+   "status": "open"
+  },
+  {
+   "id": "V-18",
+   "severity": "Low",
+   "area": "Performance reporting",
+   "observation": "The '2025' walk-forward fold covers only January-August 2025 (41 sampled formation dates against 62-63 in every other year), because the September-December 2025 rows belong to the daily acceptance era and are excluded by the daily==0 filter. The per-year tables in DEV section 10 and the card's monitoring_series present it as a full year.",
+   "risk": "Year-count gates (G-A 8/10, G-C 6/10) treat an 8-month fold as one of ten equal observations.",
+   "recommendation": "Label the fold '2025 (Jan-Aug)' in every table and in the gate arithmetic.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "V-19",
+   "severity": "Low",
+   "area": "Performance reporting",
+   "observation": "The SPY-relative metric (rel_mean in the harness; +1.03% for the champion top-10 over 10 sessions against -0.16% for the floored cohort) subtracts the index return one for one and is not beta-adjusted. The published list averages ~8.6% daily ATR in the top decile and 90.8% of it sits there, so most of the apparent SPY-relative gain is compensation for volatility, not selection.",
+   "risk": "A SPY-relative reading of the list overstates alpha; the same statistic would look good for any high-beta screen in a rising tape (the walk-forward window is 68% up-market days).",
+   "recommendation": "Report beta-adjusted or ATR-matched relative returns, or drop the SPY-relative column.",
+   "owner": "Digant",
+   "due": "2026-11-30",
+   "status": "open"
+  }
+ ]
+}

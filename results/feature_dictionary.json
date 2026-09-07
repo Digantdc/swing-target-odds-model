@@ -1,0 +1,462 @@
+{
+ "r_1d": {
+  "definition": "close/close[-1] - 1",
+  "expected_sign": "? (short-term: reversal; 3-12m: momentum)",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_2d": {
+  "definition": "close/close[-2] - 1",
+  "expected_sign": "? (short-term: reversal; 3-12m: momentum)",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_5d": {
+  "definition": "close/close[-5] - 1",
+  "expected_sign": "? (short-term: reversal; 3-12m: momentum)",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_10d": {
+  "definition": "close/close[-10] - 1",
+  "expected_sign": "? (short-term: reversal; 3-12m: momentum)",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_21d": {
+  "definition": "close/close[-21] - 1",
+  "expected_sign": "? (short-term: reversal; 3-12m: momentum)",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_63d": {
+  "definition": "close/close[-63] - 1",
+  "expected_sign": "? (short-term: reversal; 3-12m: momentum)",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_126d": {
+  "definition": "close/close[-126] - 1",
+  "expected_sign": "? (short-term: reversal; 3-12m: momentum)",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_252d": {
+  "definition": "close/close[-252] - 1",
+  "expected_sign": "? (short-term: reversal; 3-12m: momentum)",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_12_1": {
+  "definition": "12-month return excluding the last month",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_sma20": {
+  "definition": "close vs 20-day SMA",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_sma50": {
+  "definition": "close vs 50-day SMA",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_sma200": {
+  "definition": "close vs 200-day SMA",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "sma50_slope": {
+  "definition": "10-day slope of SMA50",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "sma200_slope": {
+  "definition": "21-day slope of SMA200",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_52wh": {
+  "definition": "close vs 52-week high (<=0)",
+  "expected_sign": "? (near high = momentum; deep = turnaround)",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_52wl": {
+  "definition": "close vs 52-week low (>=0)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "rng52w_pos": {
+  "definition": "position inside the 52-week range 0..1",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_ath": {
+  "definition": "close vs all-time high within the panel",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_20dh": {
+  "definition": "close vs 20-day high",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "days_since_52wh": {
+  "definition": "sessions since the 52-week high was set (capped 252)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "atr_pct14": {
+  "definition": "ATR(14, Wilder) / close",
+  "expected_sign": "+ for hit rate, - for plan return (lottery asymmetry)",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol_10": {
+  "definition": "annualised realised vol of log returns, 10 sessions",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol_21": {
+  "definition": "annualised realised vol of log returns, 21 sessions",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol_63": {
+  "definition": "annualised realised vol of log returns, 63 sessions",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol_252": {
+  "definition": "annualised realised vol of log returns, 252 sessions",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "vol_ratio_10_63": {
+  "definition": "short/medium vol ratio (expansion >1)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "vol_ratio_21_252": {
+  "definition": "medium/long vol ratio",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "bbw_pct": {
+  "definition": "Bollinger width percentile over 252 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "park_vol_21": {
+  "definition": "Parkinson (high-low) vol, 21 sessions, annualised",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "gap_vol_21": {
+  "definition": "std of overnight gaps, 21 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "max_ret_21": {
+  "definition": "max daily return in 21 sessions (MAX lottery feature)",
+  "expected_sign": "-",
+  "availability_lag": "0 (bar close)"
+ },
+ "min_ret_21": {
+  "definition": "min daily return in 21 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "skew_63": {
+  "definition": "skew of daily returns, 63 sessions",
+  "expected_sign": "-",
+  "availability_lag": "0 (bar close)"
+ },
+ "kurt_63": {
+  "definition": "kurtosis of daily returns, 63 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "volvol_63": {
+  "definition": "vol of vol (cv of 21d vol over 63d)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "beta_63": {
+  "definition": "beta vs the equal-weight universe index, 63 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "idio_vol_63": {
+  "definition": "idiosyncratic vol (residual to EW index), annualised",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "clv_1d": {
+  "definition": "close location value on the formation bar (-1..1)",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "gap_1d": {
+  "definition": "overnight gap on the formation bar",
+  "expected_sign": "- (gap-ups fade)",
+  "availability_lag": "0 (bar close)"
+ },
+ "range_pct_1d": {
+  "definition": "formation-bar range / close",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "up_share_10": {
+  "definition": "share of up days, 10 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "up_share_21": {
+  "definition": "share of up days, 21 sessions (information discreteness)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "streak": {
+  "definition": "consecutive up (+) / down (-) sessions",
+  "expected_sign": "- (reversal)",
+  "availability_lag": "0 (bar close)"
+ },
+ "log_dv20": {
+  "definition": "log 20-day median dollar volume (size/liquidity proxy)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol5": {
+  "definition": "5-day / 60-day volume ratio",
+  "expected_sign": "+ (attention)",
+  "availability_lag": "0 (bar close)"
+ },
+ "dv_ratio_5_60": {
+  "definition": "5/60-day dollar-volume ratio",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "updown_vol_20": {
+  "definition": "up-day volume / down-day volume, 20 sessions",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "obv_slope_20": {
+  "definition": "OBV change over 20 sessions / 20-day volume",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "amihud_21": {
+  "definition": "Amihud illiquidity (|r|/$vol), 21 sessions x1e6",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "n_3sig_vol_21": {
+  "definition": "count of 3-sigma volume days in 21 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "vol_z_1d": {
+  "definition": "volume z-score of the formation bar vs 63 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "days_since_maxvol_63": {
+  "definition": "sessions since the 63-day volume maximum",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "log_price": {
+  "definition": "log close (price level)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "hist_days": {
+  "definition": "sessions of history available",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "dv20_med": {
+  "definition": "20-day median dollar volume (eligibility/floor)",
+  "expected_sign": "n/a",
+  "availability_lag": "0 (bar close)"
+ },
+ "rs_1w": {
+  "definition": "within-date percentile of r_5d",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "rs_1m": {
+  "definition": "within-date percentile of r_21d (dashboard RS 1m)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "rs_3m": {
+  "definition": "within-date percentile of r_63d",
+  "expected_sign": "+",
+  "availability_lag": "0"
+ },
+ "rs_6m": {
+  "definition": "within-date percentile of r_126d",
+  "expected_sign": "+",
+  "availability_lag": "0"
+ },
+ "accel": {
+  "definition": "dashboard Accel = RS 1m - RS 6m (percentile points)",
+  "expected_sign": "? (owner's question)",
+  "availability_lag": "0"
+ },
+ "mom_score": {
+  "definition": "dashboard Mom Score: within-date percentile of 0.3 r1m + 0.4 r3m + 0.3 r6m",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "cs_atr_rank": {
+  "definition": "within-date percentile of ATR%",
+  "expected_sign": "+ hit / - return",
+  "availability_lag": "0"
+ },
+ "cs_dv_rank": {
+  "definition": "within-date percentile of dollar volume",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "sec_r_5d": {
+  "definition": "sector median r_5d (GICS-11, current sector map)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "sec_r_21d": {
+  "definition": "sector median r_21d",
+  "expected_sign": "+",
+  "availability_lag": "0"
+ },
+ "sec_rs_21d": {
+  "definition": "name minus sector median r_21d (dashboard RS Sec)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "sec_breadth_50": {
+  "definition": "share of the sector above its 50-day SMA",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_r_5d": {
+  "definition": "date-level regime feature ew_r_5d (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_r_21d": {
+  "definition": "date-level regime feature ew_r_21d (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_r_63d": {
+  "definition": "date-level regime feature ew_r_63d (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_vol_21": {
+  "definition": "date-level regime feature ew_vol_21 (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_dd_252": {
+  "definition": "date-level regime feature ew_dd_252 (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "breadth_50": {
+  "definition": "date-level regime feature breadth_50 (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "breadth_200": {
+  "definition": "date-level regime feature breadth_200 (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "disp_21": {
+  "definition": "date-level regime feature disp_21 (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "share_up_1d": {
+  "definition": "date-level regime feature share_up_1d (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "newhigh_share": {
+  "definition": "date-level regime feature newhigh_share (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "n_names": {
+  "definition": "date-level regime feature n_names (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "spy_r_5d": {
+  "definition": "date-level regime feature spy_r_5d (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "spy_r_21d": {
+  "definition": "date-level regime feature spy_r_21d (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "vix": {
+  "definition": "date-level regime feature vix (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "vix_pct_252": {
+  "definition": "date-level regime feature vix_pct_252 (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "vix_missing": {
+  "definition": "date-level regime feature vix_missing (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "dow": {
+  "definition": "date-level regime feature dow (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "month": {
+  "definition": "date-level regime feature month (EW index / breadth / SPY / VIX; VIX & SPY 2016->, else NaN + vix_missing)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "days_since_earn": {
+  "definition": "calendar days since the last 8-K item 2.02 (earnings) accepted by EDGAR on/before the formation date; NaN if none in 400d or name not covered",
+  "expected_sign": "?",
+  "availability_lag": "acceptance date (same day)"
+ },
+ "exp_days_to_earn": {
+  "definition": "expected days to the next earnings = 91 - days_since (quarterly cadence proxy; the true next date is not point-in-time knowable here)",
+  "expected_sign": "?",
+  "availability_lag": "derived"
+ },
+ "earn_window": {
+  "definition": "1 if the next earnings is expected inside the 14-session window (days_since 77..100)",
+  "expected_sign": "- (owner avoids earnings)",
+  "availability_lag": "derived"
+ },
+ "earn_recent": {
+  "definition": "1 if earnings were announced within the last 5 calendar days (post-earnings regime)",
+  "expected_sign": "?",
+  "availability_lag": "derived"
+ },
+ "earn_covered": {
+  "definition": "1 if an earnings 8-K exists for the name in the last 400 days (coverage indicator)",
+  "expected_sign": "n/a",
+  "availability_lag": "derived"
+ },
+ "ins_net_90": {
+  "definition": "Form 4 open-market net buy value (P minus S) over 90 days / 20-day median $vol",
+  "expected_sign": "+",
+  "availability_lag": "filing date"
+ },
+ "ins_nbuy_90": {
+  "definition": "count of Form 4 open-market purchases filed in 90 days",
+  "expected_sign": "+",
+  "availability_lag": "filing date"
+ }
+}

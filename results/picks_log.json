@@ -1,0 +1,81 @@
+{
+ "_doc": "M-021 daily top-10 (screen-passing) by vintage; entry = next open; plan +5%/1.5xATR/10 sessions; never deleted",
+ "vintages": [
+  {
+   "as_of": "2026-09-04",
+   "champion": "logit_rank",
+   "picks": [
+    {
+     "symbol": "FCEL",
+     "rank": 1,
+     "score": 0.6759504,
+     "atr_pct": 0.13638018,
+     "close": 14.949999
+    },
+    {
+     "symbol": "AXTI",
+     "rank": 2,
+     "score": 0.6751803,
+     "atr_pct": 0.12999144,
+     "close": 61.64001
+    },
+    {
+     "symbol": "UMAC",
+     "rank": 3,
+     "score": 0.6706923,
+     "atr_pct": 0.100446194,
+     "close": 23.760002
+    },
+    {
+     "symbol": "AEHR",
+     "rank": 5,
+     "score": 0.66925156,
+     "atr_pct": 0.11878954,
+     "close": 86.26
+    },
+    {
+     "symbol": "HYMC",
+     "rank": 6,
+     "score": 0.66604024,
+     "atr_pct": 0.081736684,
+     "close": 22.690002
+    },
+    {
+     "symbol": "WYFI",
+     "rank": 7,
+     "score": 0.66049373,
+     "atr_pct": 0.12519503,
+     "close": 19.539999
+    },
+    {
+     "symbol": "MXL",
+     "rank": 8,
+     "score": 0.6594968,
+     "atr_pct": 0.093108356,
+     "close": 62.740017
+    },
+    {
+     "symbol": "LPTH",
+     "rank": 10,
+     "score": 0.6563074,
+     "atr_pct": 0.1154061,
+     "close": 9.670001
+    },
+    {
+     "symbol": "LWLG",
+     "rank": 12,
+     "score": 0.6553348,
+     "atr_pct": 0.08995494,
+     "close": 5.3499994
+    },
+    {
+     "symbol": "NUAI",
+     "rank": 15,
+     "score": 0.65125585,
+     "atr_pct": 0.08805931,
+     "close": 5.4100003
+    }
+   ]
+  }
+ ]
+}

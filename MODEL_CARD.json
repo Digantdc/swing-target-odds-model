@@ -1,0 +1,943 @@
+{
+ "id": "M-021",
+ "name": "Swing Target Odds Model",
+ "slug": "swing-odds",
+ "category": "Equity \u00b7 cross-sectional ML \u00b7 daily swing plan",
+ "asset_class": "US equities",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "Does any ranking make the owner's swing plan (+5% target, \u22121.5\u00d7ATR stop, 10 sessions, next-open entry) pay net of costs in liquid US names? Answer: no (NOT FIT).",
+  "method": "logit on within-date rank inputs (89 features), every-4th-session cohorts 1998\u2192, expanding walk-forward 2016\u20132025 + untouched 2025-09\u21922026-08 window",
+  "inputs": "89 rank-normalised price/volume/position/event/regime features (TradingView bars, EDGAR 8-K/Form 4)",
+  "output": "Shadow-scored daily list (NOT a candidate list \u2014 rank \u2248 ATR%); lift bands; plan-design evidence",
+  "method_name": "Logistic on ranks",
+  "inputs_short": "89 rank-normalised price/volume/regime",
+  "output_short": "Negative result \u00b7 shadow list \u00b7 plan evidence",
+  "horizon": "10 sessions",
+  "universe": "US listings \u2265$10M/day, \u2265$5, \u22656m listed (~2,300 names); trained on \u2265$2M/day incl. 241 recovered delistings",
+  "used_for": [
+   "Plan-design evidence for the 25% momentum sleeve (no position use)",
+   "Model Hub \u00b7 Outputs"
+  ],
+  "perf": [
+   [
+    "Top-10 net plan return (WF, every-4th-session cohorts)",
+    "-0.25% [-0.70%, +0.20%]"
+   ],
+   [
+    "Precision@10 vs ATR%-rank vs base",
+    "0.71 vs 0.73 vs 0.37"
+   ],
+   [
+    "Sensitivity cells with CI > 0",
+    "0 of 1,296"
+   ]
+  ],
+  "surface": {
+   "tab": "Model Hub",
+   "face": "Outputs"
+  }
+ },
+ "status": "validated \u2014 NOT FIT for the stated use (shadow scoring only)",
+ "owner": "Digant",
+ "created": "2026-09-07",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-07",
+   "summary": "champion logit_rank; gates G-A pass / G-B fail / G-C fail; validation NOT FIT",
+   "metrics": {
+    "auc": 0.6920176646586016,
+    "prec10": 0.7102141976356506,
+    "ret10": -0.0024666516110301018
+   }
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "A fitted learner estimates an unknown future outcome (target-before-stop within 10 sessions) and its output changes which names are entered; consumed as ranks.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "code/run_daily.sh after the dashboard's 06:15 SGT settled-close refresh (09:05 SGT, retry 11:05); list is for the NEXT US open",
+  "data_refresh": "daily",
+  "retrain": "quarterly",
+  "revalidation": "12m",
+  "monitoring": "daily freshness/coverage/stability + settled 10-session outcomes"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "~$56k deployed (7 \u00d7 $8k) in the 25% momentum sleeve; a wrong list costs hundreds of dollars a day, a systematically wrong list costs the sleeve"
+ },
+ "complexity": {
+  "rating": "High",
+  "rationale": "ML learner on 89 engineered point-in-time features with triple-barrier labels and a walk-forward protocol"
+ },
+ "cadence": {
+  "retrain_months": 3,
+  "revalidate_months": 12,
+  "last_retrain": "2026-09-07",
+  "next_retrain": "2026-12-07",
+  "last_validation": "2026-09-08",
+  "next_validation": "2027-09-07",
+  "overdue": false
+ },
+ "links": {
+  "code": "code/",
+  "dev_doc_md": "docs/DEV_M-021_v1.md",
+  "validation_doc_md": "docs/VAL_M-021_v1.md",
+  "github": null,
+  "evidence": [
+   "SPEC.md",
+   "results/QUESTIONS.md",
+   "results/FEATURE_AUDIT.md",
+   "results/BACKTEST.md",
+   "results/CALIBRATION.md",
+   "results/REPLAN.md",
+   "results/PLANS_EXTRA.md"
+  ]
+ },
+ "data_sources": [
+  {
+   "name": "TradingView daily OHLCV (M-001 repaired deep panel + nightly dashboard bars)",
+   "use": "features + labels",
+   "pit": true
+  },
+  {
+   "name": "SEC EDGAR 8-K item 2.02 / Form 4",
+   "use": "earnings-timing and insider features",
+   "pit": true
+  },
+  {
+   "name": "sp500-dashboard benchmarks (SPY, VIX) and universe sectors",
+   "use": "regime features, sector (not point-in-time)",
+   "pit": false
+  }
+ ],
+ "development": {
+  "purpose": "Rank liquid US names each day for the owner's swing plan (enter next open, +5% target, \u22121.5\u00d7ATR stop, 10-session time exit) so the top of the list is where he looks first.",
+  "use": "Daily ranked list; the top-10 are candidates, subject to the screen (\u2265$10M/day, price \u2265$5, no earnings expected inside the window) and the pre-open gap veto; sizing is the owner's.",
+  "business_need": "The owner trades this plan discretionarily from the Performance tab. Prior project tests found no directional edge at 5\u201310 sessions and a volatility-driven right tail; the need is a ranker that beats the ATR rank on the plan's net economics.",
+  "data_inputs": "3,161,755 name-days, 3,271 names, 1,995 formation dates 1998\u21922026 (every 4th session; every session from 2025-09); 89 features in the champion; labels = triple-barrier outcomes for T\u2208{3,5,10}% \u00d7 H\u2208{5,10,14} with a 1.5\u00d7ATR stop, net of 0.25% round trip.",
+  "methodology": "logit fitted on within-date rank inputs; chronological expanding walk-forward with annual refits (OOS 2016\u20132025), 50-day purge+embargo, untouched acceptance window 2025-09\u21922026-08; benchmarks = random, ATR%, rvol, Accel, RS 1m, momentum score, the M-011 momentum rule; challengers = logit, RF, XGBoost classifier/regressor/3-class/rank:ndcg, ridge on 8/30/89 ranks, training-window and label variants (20 configurations logged).",
+  "how_built": "code/build_dataset.py (features+labels, hand-traced) \u2192 code/wf_swing.py (harness) \u2192 lanes Q/F/B/C (questions, feature audit, book backtest, calibration/PBO) \u2192 code/finalize.py \u2192 code/score_today.py + code/monitor.py in code/run_daily.sh.",
+  "assumptions": [
+   "Fills: entry at the next open; a gap through the stop fills at the open; the target is a limit filled at max(target, open); 0.25% round trip.",
+   "Point-in-time: bars \u2264 formation date; EDGAR events by acceptance date; sector is the current map (not point-in-time).",
+   "Survivorship (C7): the 241 recovered delistings are all 2016\u2192; five-year panel survival is 100% for the 2000/2005/2010 cohorts, so every pre-2017 number is survivor-only and every precision figure is an upper bound (M-001 measured ~15\u201325% relative on 2016\u2192).",
+   "Overlapping labels handled by every-4th-session cohorts, purge/embargo at fold boundaries and month-block bootstrap CIs."
+  ],
+  "limitations": [
+   "Under the owner's plan no configuration cleared the money gate G-B (best pooled top-10 net plan return -0.25%, CI [-0.70%, +0.20%]); the list ranks capability, not direction.",
+   "Daily bars only: intraday timing is out of scope; the signal-close-entry advantage (+0.09pp) is measured but not implemented.",
+   "Regime dependence: the plan-return signal is present in up-markets (IC +0.04) and absent in down-markets (IC ~0).",
+   "Cadence (C9): walk-forward numbers are on every-4th-session cohorts; the measured cadence artefact is ~0.2pp, so configuration differences below ~0.3pp are not distinguishable.",
+   "Structural (V-01): with a fixed +5% target and a volatility-scaled stop, break-even p* = S/(T+S) rises with volatility faster than the hit rate; P(hit) is below break-even in all ten ATR deciles \u2014 no learner on this label can pay."
+  ],
+  "testing": "Walk-forward per year 2016\u20132025 + acceptance window; benchmarks and 20 challengers on identical folds; feature audit (univariate IC with CIs, clusters/VIF, PSI, decile tables, inside-ATR-tercile control, segmentation); book backtest (7\u00d7$8k, cooldown, sector cap) with sensitivity grid, scenarios, month-block Monte Carlo, deflated Sharpe; CSCV PBO 0.3142857142857143; calibration by decile per year; re-plan of the picks under 13 exit plans; block knock-outs.",
+  "performance": {
+   "headline": [
+    [
+     "Top-10 net plan return (WF 2016\u201325)",
+     "-0.25% [-0.70%, +0.20%]"
+    ],
+    [
+     "Precision@10 vs base",
+     "0.710 vs 0.370 (lift 1.92\u00d7)"
+    ],
+    [
+     "Acceptance window ret@10",
+     "-0.65%"
+    ],
+    [
+     "Benchmarks ret@10 (random / ATR / Accel)",
+     "-0.09% / -0.46% / -0.25%"
+    ],
+    [
+     "Best exit plan for these picks (re-plan)",
+     "time_c14: +2.57%"
+    ]
+   ],
+   "table": [
+    {
+     "year": "2016",
+     "auc": 0.706249359254445,
+     "prec10": 0.6952381730079651,
+     "base": 0.33659952878952026,
+     "ret10_pct": 0.04101803351659328,
+     "stop_share": 0.2714286148548126
+    },
+    {
+     "year": "2017",
+     "auc": 0.7004280422216114,
+     "prec10": 0.6387096643447876,
+     "base": 0.25858861207962036,
+     "ret10_pct": 0.341082108207047,
+     "stop_share": 0.25322580337524414
+    },
+    {
+     "year": "2018",
+     "auc": 0.6687922613192105,
+     "prec10": 0.701587438583374,
+     "base": 0.29697898030281067,
+     "ret10_pct": 0.38535462226718664,
+     "stop_share": 0.22380954027175903
+    },
+    {
+     "year": "2019",
+     "auc": 0.7070902037666753,
+     "prec10": 0.6539682149887085,
+     "base": 0.33073756098747253,
+     "ret10_pct": 0.004355467535788193,
+     "stop_share": 0.23650796711444855
+    },
+    {
+     "year": "2020",
+     "auc": 0.6745587898473099,
+     "prec10": 0.7507936954498291,
+     "base": 0.47789356112480164,
+     "ret10_pct": -0.2712249057367444,
+     "stop_share": 0.17777779698371887
+    },
+    {
+     "year": "2021",
+     "auc": 0.6778532600332015,
+     "prec10": 0.696825385093689,
+     "base": 0.38296476006507874,
+     "ret10_pct": -1.4924869872629642,
+     "stop_share": 0.23174601793289185
+    },
+    {
+     "year": "2022",
+     "auc": 0.6699535752494068,
+     "prec10": 0.7079365849494934,
+     "base": 0.4351440370082855,
+     "ret10_pct": -1.3025709427893162,
+     "stop_share": 0.2380952537059784
+    },
+    {
+     "year": "2023",
+     "auc": 0.6858362114826568,
+     "prec10": 0.7492064237594604,
+     "base": 0.38665926456451416,
+     "ret10_pct": 0.09289926965720952,
+     "stop_share": 0.18253971636295319
+    },
+    {
+     "year": "2024",
+     "auc": 0.6827302790657443,
+     "prec10": 0.7539682984352112,
+     "base": 0.3729385733604431,
+     "ret10_pct": -0.07164912531152368,
+     "stop_share": 0.1984127312898636
+    },
+    {
+     "year": "2025",
+     "auc": 0.7021026225872941,
+     "prec10": 0.7756097316741943,
+     "base": 0.44136783480644226,
+     "ret10_pct": -0.1505292602814734,
+     "stop_share": 0.1634146273136139
+    }
+   ],
+   "gates": {
+    "GA_years_lift>=1.3": 10,
+    "GA_pass": true,
+    "GB_pooled_ret_ci": [
+     -0.006957112974487245,
+     0.001973303256090726
+    ],
+    "GB_pass": false
+   },
+   "gc": {
+    "years_beating_bench_atr": 7,
+    "pass": false
+   }
+  },
+  "features": {
+   "n": 89,
+   "blocks": [
+    {
+     "name": "momentum",
+     "share_pct": 24.7
+    },
+    {
+     "name": "volatility",
+     "share_pct": 21.3
+    },
+    {
+     "name": "regime",
+     "share_pct": 19.1
+    },
+    {
+     "name": "volume",
+     "share_pct": 12.4
+    },
+    {
+     "name": "reversal",
+     "share_pct": 9.0
+    },
+    {
+     "name": "events",
+     "share_pct": 7.9
+    },
+    {
+     "name": "position",
+     "share_pct": 5.6
+    }
+   ],
+   "top": []
+  },
+  "summary": {
+   "verdict": "Ranks the hit rate well (precision 0.71 vs 0.37) but under the owner's +5%/1.5\u00d7ATR/10-session plan the top-10 nets -0.25% per trade; money gate not passed \u2014 use as a capability ranker with a wider exit plan.",
+   "evidence": [
+    {
+     "label": "Top-10 net plan return, walk-forward 2016\u201325",
+     "value": "-0.25%",
+     "vs": "ATR rank -0.46% \u00b7 random -0.09%"
+    },
+    {
+     "label": "Precision@10 (hit before stop)",
+     "value": "0.710",
+     "vs": "base 0.370 \u00b7 ATR rank 0.727"
+    },
+    {
+     "label": "Years with positive top-10 plan return",
+     "value": "5/10",
+     "vs": "years beating the ATR rank 7/10"
+    },
+    {
+     "label": "Acceptance window 2025-09\u21922026-08",
+     "value": "-0.65%",
+     "vs": "precision 0.763 vs base 0.456"
+    },
+    {
+     "label": "CSCV probability of backtest overfitting",
+     "value": "0.31",
+     "vs": "20 configurations; deflated-Sharpe p 0.05"
+    }
+   ],
+   "caveats": [
+    "Survivorship partially repaired \u2014 precision is an upper bound",
+    "Plan-return signal is absent in down-markets"
+   ]
+  }
+ },
+ "validation": {
+  "date": "2026-09-08",
+  "validator": "independent lane V (separate agent session, own code)",
+  "rating": "NOT FIT",
+  "rating_profit_ranker": "NOT FIT",
+  "reliance": "None. No position decision may rely on M-021 output. The model may be relied on only as a documented negative result and as evidence for the exit-plan and volatility findings, each of which is reproducible without it.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Withdraw the 'capability ranker' claim from MODEL_CARD.json and the platform, or re-establish it with a pre-registered paired test against atr_pct14 (the current paired test says the model is significantly WORSE on precision).",
+    "owner": "Digant",
+    "due": "2026-10-15",
+    "status": "open"
+   },
+   {
+    "id": "C2",
+    "text": "Correct the champion-selection rule in champion.json / DEV section 7 so that it reproduces the champion, or re-apply the documented rule and re-run finalize.py.",
+    "owner": "Digant",
+    "due": "2026-09-30",
+    "status": "open"
+   },
+   {
+    "id": "C3",
+    "text": "Set the Model Hub status to 'research - not fit for use' and gate or stop the published daily list; if it stays published it must carry a 'no measured edge; equivalent to an ATR ranking' banner.",
+    "owner": "Digant",
+    "due": "2026-09-30",
+    "status": "open"
+   },
+   {
+    "id": "C4",
+    "text": "Run code/monitor.py on every exit path of code/run_daily.sh (including failures and both guard exits) and make a stale or missing results/monitoring/latest.json render RED on the platform.",
+    "owner": "Digant",
+    "due": "2026-09-30",
+    "status": "open"
+   },
+   {
+    "id": "C5",
+    "text": "Persist the imputation medians inside models/final_y_p5_h10.joblib (or move imputation into the pipeline) and add a test that reloads the artifact and reproduces results/scores_today.csv.",
+    "owner": "Digant",
+    "due": "2026-10-31",
+    "status": "open"
+   },
+   {
+    "id": "C6",
+    "text": "Publish the target and stop as percentages, or relabel target_px/stop_px as 'from last close - recompute at your fill'; they are currently on the close basis while every metric is on the next-open basis.",
+    "owner": "Digant",
+    "due": "2026-09-30",
+    "status": "open"
+   },
+   {
+    "id": "C7",
+    "text": "Quantify the missing delisting mass (panel five-year survival is 100.0% for 2000/2005/2010 cohorts) and restate the precision claim as an explicit numeric upper bound, or restrict every claim to 2017+.",
+    "owner": "Digant",
+    "due": "2026-11-30",
+    "status": "open"
+   },
+   {
+    "id": "C8",
+    "text": "Split the production earnings screen into pass / fail / unknown; 48.4% of screened names have no EDGAR coverage and are currently treated as 'no earnings in the window'.",
+    "owner": "Digant",
+    "due": "2026-10-15",
+    "status": "open"
+   },
+   {
+    "id": "C9",
+    "text": "Re-run at least the last three OOS folds at daily cadence, or label every walk-forward number 'every-4th-session' and stop comparing configurations at differences below ~0.3pp (the measured cadence artefact is 0.21pp).",
+    "owner": "Digant",
+    "due": "2026-10-31",
+    "status": "open"
+   },
+   {
+    "id": "C10",
+    "text": "Put the project under version control, stamp a code hash into results/dataset_meta.json, and rebuild data/dataset_swing.parquet with the current code/build_dataset.py (the builder on disk is newer than the dataset and writes a column the dataset lacks).",
+    "owner": "Digant",
+    "due": "2026-09-30",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "The triple-barrier label fits the owner's plan, but a BINARY classifier on it is the wrong estimand: economics are p*T-(1-p)*S with S varying 6x across names, so maximising P(hit) anti-selects on payoff. P(hit) is below break-even in all ten ATR deciles. The capability-ranker fallback was pre-registered, but carries no gate or benchmark of its own; given one, it fails.",
+   "data_quality": "PIT integrity verified: three hand traces from raw bars match to float32 precision; all seven shift(-k) uses sit in the label block and are excluded from features by prefix plus META_COLS; earnings use the EDGAR acceptance date <= formation. Two real defects: survivorship unrepaired pre-2017 (100% five-year survival) and a centred 21-day median in the trading-date grid.",
+   "implementation": "Replication exact on metrics, near-exact on the production re-score (Spearman 0.999994, identical top-10). Defects: the joblib omits the imputation medians and raises on the 49.3% of live rows with a NaN; published target/stop are on the close basis while every metric is next-open; the earnings screen reads 48.4% unknown as 'no earnings'; the builder is newer than its own dataset.",
+   "replication": "Pooled, per-year and acceptance metrics for logit_rank and bench_atr reproduced with independent code to 0.00000 on precision and 0.0000pp on plan return, inside a stated tolerance of +/-0.002 and +/-0.02pp; the month-block CI reproduced to three decimals. Ten of ten MODEL_CARD numbers tie to source.",
+   "backtesting": "Pooled walk-forward top-10 net plan return -0.247% [-0.696, +0.197]; acceptance window -0.652%, 19th of 20 configurations. Decomposition: 71.0% hit at +5.11%, 22.0% stop at -14.84%, 7.0% time-exit at -8.76%. The realised break-even hit rate for that payoff mix is 0.724 against a delivered 0.710.",
+   "benchmarking": "The champion is a monotone transform of atr_pct14 (per-date Spearman 0.971). Paired month-block bootstrap: precision -0.0166 CI [-0.0286, -0.0044] (worse, significant); plan return +0.212pp CI [-0.051, +0.479] (not significant); vs random -0.158pp (wf), -0.548pp (acceptance). Inside ATR terciles the advantage is negative in the low and mid terciles.",
+   "sensitivity": "1,296 cells (cost 10/25/50bp x floor $10M/$50M x K 5/10/20 x T 3/5/10% x H 5/10/14 x four filter settings x two eras). No cell has a CI above zero. Best cell +0.528% at t=1.61 against a sqrt(2 ln 1296)=3.79 threshold (Bonferroni z 4.12); the largest |t| cells are negative (t=-5.0). The plan surface is monotone in T for the model, the ATR rank and random alike.",
+   "monitoring": "Freshness/coverage/stability layers are sensibly specified but bypassed on every failure path of the daily job. The outcomes RED threshold (90-day plan-return CI entirely below zero) will not fire at the model's own validated performance. No layer compares the list against the ATR rank, the only comparison that matters for the surviving use case.",
+   "governance": "Card arithmetic is accurate (10/10 spot checks) and the limitations are stated honestly. Three defects: the documented selection rule does not reproduce the champion; no version control and the builder is newer than its output; DEV section 8 is missing. Tier 2 fits the grid, but the right disposition is decommission or demote to a tool, not quarterly retrains."
+  },
+  "observations": [
+   {
+    "id": "V-01",
+    "severity": "High",
+    "title": "The champion is a binary classifier of y_p5_h10 (touch +5% before a 1.5xATR stop within 10 sessions), but the decision economics are p*T - (1-p)*S where the sto",
+    "remediation": "If the model is rebuilt, fit the plan return directly (regression or a rank objective on plan_ret) with the target scaled to volatility (T = k x ATR) so the payoff ratio is constant across names, or a",
+    "status": "open"
+   },
+   {
+    "id": "V-02",
+    "severity": "High",
+    "title": "The champion adds nothing over the single free variable atr_pct14 and is significantly WORSE on the one gate it passes. Per-date Spearman(score, atr_pct14) = 0.",
+    "remediation": "Withdraw the capability-ranker claim, or re-establish it with a pre-registered paired test against atr_pct14. If the ATR rank is what the owner wants, publish the ATR rank and reclassify M-021 as a re",
+    "status": "open"
+   },
+   {
+    "id": "V-04",
+    "severity": "High",
+    "title": "The documented champion-selection rule does not select the champion. champion.json and DEV section 7 both state: 'best pooled floored ret@10 among configuration",
+    "remediation": "Either restate the selection rule to what was actually applied and justify it, or re-apply the documented rule and re-run finalize.py. Record the decision and the rejected candidates in the trial ledg",
+    "status": "open"
+   },
+   {
+    "id": "V-05",
+    "severity": "High",
+    "title": "Survivorship is essentially unrepaired for the whole training era. In data/panel.parquet the five-year survival rate of names active in 2000, 2005 and 2010 is 1",
+    "remediation": "Measure the delisting rate the panel is missing against a reference (share of US listings 1998-2016 that stopped trading) and restate the precision claim as an explicit upper bound with a number, or r",
+    "status": "open"
+   },
+   {
+    "id": "V-06",
+    "severity": "High",
+    "title": "Every failure path in code/run_daily.sh returns before code/monitor.py runs. refresh_panel / build_dataset / score_today each 'exit 1' on failure; the settled-s",
+    "remediation": "Run monitor.py on every exit path (trap EXIT), have it read the panel date independently of scores_meta.json, and make an absent or older-than-today monitoring/latest.json itself render RED on the pla",
+    "status": "open"
+   },
+   {
+    "id": "V-03",
+    "severity": "Medium",
+    "title": "G-A (top-10 precision >= 1.3x base in >=8 of 10 years) is not discriminating: 11 of 20 configurations pass it, including 5 of the 7 single-variable benchmarks, ",
+    "remediation": "Replace G-A with 'beats atr_pct14 on precision with a paired month-block CI above zero' and re-set G-C against the random / cohort-mean baseline. Re-run the verdict under the corrected gates.",
+    "status": "open"
+   },
+   {
+    "id": "V-07",
+    "severity": "Medium",
+    "title": "The outcomes layer raises RED only when the 90-day mean net plan return has a bootstrap CI entirely below zero. At the model's own validated performance (-0.25%",
+    "remediation": "Monitor (a) precision of the published top-10 minus precision of that day's ATR-rank top-10, with a paired CI, and (b) precision against the 1.92x validated level with a two-sided band, not a 1.2x flo",
+    "status": "open"
+   },
+   {
+    "id": "V-08",
+    "severity": "Medium",
+    "title": "Assumption A5 ('every-4th-session cohorts represent the daily decision; no material acceptance/sampled gap') is contradicted by the acceptance window itself. Sc",
+    "remediation": "Re-run the champion and bench_atr folds at daily cadence for at least the last three OOS years, or label every walk-forward number 'every-4th-session' and stop comparing configurations at differences ",
+    "status": "open"
+   },
+   {
+    "id": "V-09",
+    "severity": "Medium",
+    "title": "The production earnings screen is vacuous for half the universe. On the live scoring date 2026-09-04, 1,459 of 2,962 rows (49.3%) carry at least one NaN feature",
+    "remediation": "Split the screen into pass / fail / unknown and surface 'earnings unknown' as its own column and thesis sentence; consider excluding uncovered names from the top-10 or extending the EDGAR pull to the ",
+    "status": "open"
+   },
+   {
+    "id": "V-10",
+    "severity": "Medium",
+    "title": "models/final_y_p5_h10.joblib stores Pipeline(StandardScaler, LogisticRegression) plus metadata, but NOT the median-imputation values that code/score_today.py co",
+    "remediation": "Wrap the imputation into the pipeline (SimpleImputer with the fitted medians) or persist the med Series in the joblib dict, and add a scoring unit test that reloads the artifact and reproduces scores_",
+    "status": "open"
+   },
+   {
+    "id": "V-11",
+    "severity": "Medium",
+    "title": "results/scores_today.csv publishes target_px = close x 1.05 and stop_px = close x (1 - 1.5 x atr_pct14) from the FORMATION CLOSE, and the thesis text repeats th",
+    "remediation": "Either label the columns 'from last close -- recompute at your fill' or publish them as percentages (+5.0% / -1.5xATR) so the owner applies them to his actual entry.",
+    "status": "open"
+   },
+   {
+    "id": "V-12",
+    "severity": "Medium",
+    "title": "code/build_dataset.py (mtime 2026-09-07 19:11) is newer than data/dataset_swing.parquet (18:51) and writes an entry_gap column the shipped dataset does not cont",
+    "remediation": "Put the project under git, tag the commit that produced each artifact, stamp a code hash into dataset_meta.json, and rebuild the dataset with the current builder before any further conclusion is drawn",
+    "status": "open"
+   },
+   {
+    "id": "V-14",
+    "severity": "Medium",
+    "title": "The card headline lists 'Best exit plan for these picks (re-plan): time_c14: +2.5%' and DEV section 10 reports A_hold14 +2.57%, but this is a property of the PL",
+    "remediation": "Report every re-plan number alongside the ATR-rank and random controls and the median / P(<0), or drop the plan guidance from the card.",
+    "status": "open"
+   },
+   {
+    "id": "V-13",
+    "severity": "Low",
+    "title": "docs/DEV_M-021_v1.md is missing section 8 of the 18-section standard: headings run 1-7 then jump to 9 (Overfitting evidence). Sections present: 1,2,3,4,5,6,7,9,",
+    "remediation": "Add the missing section or renumber; check code/docs_dev.py, which renders the document.",
+    "status": "open"
+   },
+   {
+    "id": "V-15",
+    "severity": "Low",
+    "title": "The lift bands in champion.json are EXCLUSIVE bins built with pd.cut(rp, [0]+BINS): the band labelled 'top1%' describes the 0.5%-1.0% slice, not the top 1%. Ban",
+    "remediation": "Rename the bands to their true intervals (0.5-1%, 1-2%, ...), state the weighting, and publish the acceptance-window lift beside the walk-forward median.",
+    "status": "open"
+   },
+   {
+    "id": "V-16",
+    "severity": "Low",
+    "title": "code/build_dataset.py line 54 builds the trading-date grid with a CENTRED 21-day rolling median of the per-date name count (cnt.rolling(21, center=True, min_per",
+    "remediation": "Use a trailing rolling median for the grid, or freeze the grid and append.",
+    "status": "open"
+   },
+   {
+    "id": "V-17",
+    "severity": "Low",
+    "title": "The card states 'no level probability; lift bands only', but the classifier is in fact the best-calibrated thing in the pack: pooled walk-forward Brier skill +0",
+    "remediation": "State the probability with its acceptance-window ECE and a recalibration step at each retrain, or keep the suppression but disclose the calibration evidence that motivated it.",
+    "status": "open"
+   },
+   {
+    "id": "V-18",
+    "severity": "Low",
+    "title": "The '2025' walk-forward fold covers only January-August 2025 (41 sampled formation dates against 62-63 in every other year), because the September-December 2025",
+    "remediation": "Label the fold '2025 (Jan-Aug)' in every table and in the gate arithmetic.",
+    "status": "open"
+   },
+   {
+    "id": "V-19",
+    "severity": "Low",
+    "title": "The SPY-relative metric (rel_mean in the harness; +1.03% for the champion top-10 over 10 sessions against -0.16% for the floored cohort) subtracts the index ret",
+    "remediation": "Report beta-adjusted or ATR-matched relative returns, or drop the SPY-relative column.",
+    "status": "open"
+   }
+  ],
+  "counts": {
+   "High": 5,
+   "Medium": 8,
+   "Low": 6
+  },
+  "summary": {
+   "verdict": "NOT FIT for the capability-ranker use; NOT FIT as a profit ranker for the owner's plan",
+   "top_findings": [
+    "The model is atr_pct14 in an 89-feature costume: per-date rank correlation 0.971, and on the one gate it passes it is SIGNIFICANTLY WORSE than that single free variable (paired precision -0.0166, CI [-0.029, -0.004]). The capability-ranker use case is not supported.",
+    "The estimand is wrong by construction: maximising P(+5% before a 1.5xATR stop) anti-selects on the economics, because break-even rises with volatility faster than the hit rate does. P(hit) is below break-even in all ten ATR deciles, so no learner on this label can pay - and 1,296 sensitivity cells produce not one CI above zero.",
+    "The documented champion-selection rule selects a different model (xgb_reg_rank_from2016); logit_rank ranks 12th of 20 on the primary metric and 19th of 20 in the untouched acceptance window, so the champion was in effect selected on the secondary gate after the primary one failed."
+   ],
+   "may_use": [
+    "As a documented negative result: evidence that the +5% target / 1.5xATR stop / 10-session plan is structurally unprofitable in the liquid US universe (P(hit) below break-even in every ATR decile).",
+    "As evidence for the owner's own plan design: wider targets and longer holds dominate tight-target/wide-stop combinations, and gap-ups are worth vetoing - both reproducible without the model.",
+    "As a research artefact and a worked example of a pre-registered gate honestly failed."
+   ],
+   "must_not": [
+    "Rank names for entry, or be consumed as a daily candidate list, in any sleeve.",
+    "Be described as a 'capability ranker' without the atr_pct14 control: the paired test says the model is significantly worse than that one free variable on precision.",
+    "Quote precision 0.710 or lift 1.92x as a property of the model - the ATR rank delivers 0.727 and 1.97x, and both are measured on a panel with 100% five-year survival before 2017.",
+    "Use the published target_px / stop_px as order levels (they are computed off the last close, not the next open).",
+    "Rely on the earnings screen (vacuous for 48.4% of the screened list) or on 'no RED on the monitor' as evidence the model is working."
+   ]
+  },
+  "open_high": 5,
+  "open_medium": 8,
+  "open_low": 6,
+  "oldest_open_days": 0.0
+ },
+ "artifacts": {
+  "walkforward": "results/walkforward_swing.json",
+  "feature_audit": "results/feature_audit.json",
+  "backtest": "results/backtest_swing_logit_rank.json",
+  "calibration": "results/calibration_swing.json",
+  "pbo": "results/pbo_swing.json",
+  "replan": "results/replan_swing.json",
+  "questions": "results/questions.json",
+  "filter_funnel": "results/filter_funnel.json",
+  "dataset_meta": "results/dataset_meta.json",
+  "feature_dictionary": "results/feature_dictionary.json",
+  "trial_ledger": "results/trial_ledger.jsonl",
+  "experiments_log": "experiments.log",
+  "spec": "SPEC.md"
+ },
+ "panels": {
+  "calibration": "results/calibration_swing.json",
+  "lift_bands": "results/lift_bands_logit_rank.json",
+  "monitoring_live": "results/monitoring/latest.json",
+  "backtest": "results/backtest_swing_logit_rank.json",
+  "replan": "results/replan_swing.json"
+ },
+ "monitoring_series": [
+  {
+   "name": "oos_prec10_by_year",
+   "file": "results/walkforward_swing.json",
+   "key": "logit_rank.folds.<year>.floored.top10.prec",
+   "points": [
+    [
+     "2016",
+     0.6952381730079651
+    ],
+    [
+     "2017",
+     0.6387096643447876
+    ],
+    [
+     "2018",
+     0.701587438583374
+    ],
+    [
+     "2019",
+     0.6539682149887085
+    ],
+    [
+     "2020",
+     0.7507936954498291
+    ],
+    [
+     "2021",
+     0.696825385093689
+    ],
+    [
+     "2022",
+     0.7079365849494934
+    ],
+    [
+     "2023",
+     0.7492064237594604
+    ],
+    [
+     "2024",
+     0.7539682984352112
+    ],
+    [
+     "2025",
+     0.7756097316741943
+    ]
+   ]
+  },
+  {
+   "name": "oos_ret10_pct_by_year",
+   "file": "results/walkforward_swing.json",
+   "key": "logit_rank.folds.<year>.floored.top10.ret_mean",
+   "points": [
+    [
+     "2016",
+     0.041
+    ],
+    [
+     "2017",
+     0.341
+    ],
+    [
+     "2018",
+     0.385
+    ],
+    [
+     "2019",
+     0.004
+    ],
+    [
+     "2020",
+     -0.271
+    ],
+    [
+     "2021",
+     -1.492
+    ],
+    [
+     "2022",
+     -1.303
+    ],
+    [
+     "2023",
+     0.093
+    ],
+    [
+     "2024",
+     -0.072
+    ],
+    [
+     "2025",
+     -0.151
+    ]
+   ]
+  },
+  {
+   "name": "oos_auc_by_year",
+   "file": "results/walkforward_swing.json",
+   "key": "logit_rank.folds.<year>.screen.auc",
+   "points": [
+    [
+     "2016",
+     0.706249359254445
+    ],
+    [
+     "2017",
+     0.7004280422216114
+    ],
+    [
+     "2018",
+     0.6687922613192105
+    ],
+    [
+     "2019",
+     0.7070902037666753
+    ],
+    [
+     "2020",
+     0.6745587898473099
+    ],
+    [
+     "2021",
+     0.6778532600332015
+    ],
+    [
+     "2022",
+     0.6699535752494068
+    ],
+    [
+     "2023",
+     0.6858362114826568
+    ],
+    [
+     "2024",
+     0.6827302790657443
+    ],
+    [
+     "2025",
+     0.7021026225872941
+    ]
+   ]
+  }
+ ],
+ "psi_alerts": [],
+ "outputs": {
+  "source": "results/scores_today.csv",
+  "ranking_column": "score",
+  "screen_column": "screen",
+  "thesis_column": "thesis",
+  "top_n": 20,
+  "basket_k": 10,
+  "full_url": null,
+  "columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol"
+   },
+   {
+    "key": "rank",
+    "label": "#"
+   },
+   {
+    "key": "screen",
+    "label": "Screen"
+   },
+   {
+    "key": "score",
+    "label": "Score",
+    "fmt": "0.000"
+   },
+   {
+    "key": "lift_band",
+    "label": "Lift band"
+   },
+   {
+    "key": "earnings_check",
+    "label": "Earnings"
+   },
+   {
+    "key": "close",
+    "label": "Last close",
+    "fmt": "0.00"
+   },
+   {
+    "key": "target_pct",
+    "label": "Target % (from your fill)",
+    "fmt": "0.0"
+   },
+   {
+    "key": "stop_pct",
+    "label": "Stop % (1.5\u00d7ATR, from your fill)",
+    "fmt": "0.0"
+   },
+   {
+    "key": "atr_pct14",
+    "label": "ATR %",
+    "fmt": "pct"
+   },
+   {
+    "key": "dvol_m",
+    "label": "$Vol/day $M",
+    "fmt": "0.0"
+   },
+   {
+    "key": "thesis",
+    "label": "Why"
+   }
+  ],
+  "full_columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol",
+    "fmt": null
+   },
+   {
+    "key": "name",
+    "label": "Name",
+    "fmt": null
+   },
+   {
+    "key": "sector",
+    "label": "Sector",
+    "fmt": null
+   },
+   {
+    "key": "rank",
+    "label": "#",
+    "fmt": null
+   },
+   {
+    "key": "rank_pct",
+    "label": "Rank pct",
+    "fmt": "pct"
+   },
+   {
+    "key": "score",
+    "label": "Score",
+    "fmt": "0.000"
+   },
+   {
+    "key": "lift_band",
+    "label": "Lift band",
+    "fmt": null
+   },
+   {
+    "key": "screen",
+    "label": "Screen",
+    "fmt": null
+   },
+   {
+    "key": "earnings_check",
+    "label": "Earnings",
+    "fmt": null
+   },
+   {
+    "key": "close",
+    "label": "Last close",
+    "fmt": "0.00"
+   },
+   {
+    "key": "target_pct",
+    "label": "Target % from fill",
+    "fmt": "0.0"
+   },
+   {
+    "key": "stop_pct",
+    "label": "Stop % from fill",
+    "fmt": "0.0"
+   },
+   {
+    "key": "atr_pct14",
+    "label": "ATR %",
+    "fmt": "pct"
+   },
+   {
+    "key": "rs_1m",
+    "label": "RS 1m",
+    "fmt": "pct"
+   },
+   {
+    "key": "rs_3m",
+    "label": "RS 3m",
+    "fmt": "pct"
+   },
+   {
+    "key": "accel",
+    "label": "Accel",
+    "fmt": "0"
+   },
+   {
+    "key": "px_52wh",
+    "label": "vs 52w high",
+    "fmt": "pct"
+   },
+   {
+    "key": "px_sma200",
+    "label": "vs 200-DMA",
+    "fmt": "pct"
+   },
+   {
+    "key": "dvol_m",
+    "label": "$Vol/day $M",
+    "fmt": "0.0"
+   },
+   {
+    "key": "exp_days_to_earn",
+    "label": "Earnings in (d)",
+    "fmt": "0"
+   },
+   {
+    "key": "gap_1d",
+    "label": "Gap (signal bar)",
+    "fmt": "pct"
+   },
+   {
+    "key": "thesis",
+    "label": "Why",
+    "fmt": null
+   }
+  ],
+  "stamp": {
+   "files": [
+    "results/scores_meta.json"
+   ],
+   "key": "as_of"
+  }
+ }
+}

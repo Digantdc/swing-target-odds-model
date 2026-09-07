@@ -1,0 +1,40 @@
+{
+ "funnel": [
+  [
+   "panel symbols (US, incl. 241 recovered delistings)",
+   3351,
+   "universe"
+  ],
+  [
+   "ETF / index lines removed",
+   29,
+   "not a stock"
+  ],
+  [
+   "candidate rows = formation dates x names with a bar that day",
+   4257666,
+   "1,995 formation dates"
+  ],
+  [
+   "history >= 126 sessions",
+   4154195,
+   "features need 6 months of bars (new listings enter after ~6 months)"
+  ],
+  [
+   "close >= $2",
+   4024395,
+   "sub-$2 names: spreads and manipulation dominate the plan"
+  ],
+  [
+   "20-day median dollar volume >= $2M",
+   3161842,
+   "training floor; production floor is $10M/day"
+  ],
+  [
+   "next-session open exists (entry possible)",
+   3161755,
+   "delisted at formation -> no trade"
+  ]
+ ],
+ "note": "counts are (formation date x name) rows; the dataset's 3,161,755 rows also require a non-null ATR14"
+}

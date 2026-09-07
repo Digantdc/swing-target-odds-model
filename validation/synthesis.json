@@ -1,0 +1,164 @@
+{
+ "model": "M-021 Swing Target Odds Model",
+ "version": "v1",
+ "validator": "independent lane V (separate session)",
+ "date": "2026-09-08",
+ "rating_capability": "NOT FIT",
+ "rating_profit_ranker": "NOT FIT",
+ "reliance": "None. No position decision may rely on M-021 output. The model may be relied on only as a documented negative result and as evidence for the exit-plan and volatility findings, each of which is reproducible without it.",
+ "conditions": [
+  {
+   "id": "C1",
+   "text": "Withdraw the 'capability ranker' claim from MODEL_CARD.json and the platform, or re-establish it with a pre-registered paired test against atr_pct14 (the current paired test says the model is significantly WORSE on precision).",
+   "owner": "Digant",
+   "due": "2026-10-15",
+   "status": "open"
+  },
+  {
+   "id": "C2",
+   "text": "Correct the champion-selection rule in champion.json / DEV section 7 so that it reproduces the champion, or re-apply the documented rule and re-run finalize.py.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "C3",
+   "text": "Set the Model Hub status to 'research - not fit for use' and gate or stop the published daily list; if it stays published it must carry a 'no measured edge; equivalent to an ATR ranking' banner.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "C4",
+   "text": "Run code/monitor.py on every exit path of code/run_daily.sh (including failures and both guard exits) and make a stale or missing results/monitoring/latest.json render RED on the platform.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "C5",
+   "text": "Persist the imputation medians inside models/final_y_p5_h10.joblib (or move imputation into the pipeline) and add a test that reloads the artifact and reproduces results/scores_today.csv.",
+   "owner": "Digant",
+   "due": "2026-10-31",
+   "status": "open"
+  },
+  {
+   "id": "C6",
+   "text": "Publish the target and stop as percentages, or relabel target_px/stop_px as 'from last close - recompute at your fill'; they are currently on the close basis while every metric is on the next-open basis.",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "C7",
+   "text": "Quantify the missing delisting mass (panel five-year survival is 100.0% for 2000/2005/2010 cohorts) and restate the precision claim as an explicit numeric upper bound, or restrict every claim to 2017+.",
+   "owner": "Digant",
+   "due": "2026-11-30",
+   "status": "open"
+  },
+  {
+   "id": "C8",
+   "text": "Split the production earnings screen into pass / fail / unknown; 48.4% of screened names have no EDGAR coverage and are currently treated as 'no earnings in the window'.",
+   "owner": "Digant",
+   "due": "2026-10-15",
+   "status": "open"
+  },
+  {
+   "id": "C9",
+   "text": "Re-run at least the last three OOS folds at daily cadence, or label every walk-forward number 'every-4th-session' and stop comparing configurations at differences below ~0.3pp (the measured cadence artefact is 0.21pp).",
+   "owner": "Digant",
+   "due": "2026-10-31",
+   "status": "open"
+  },
+  {
+   "id": "C10",
+   "text": "Put the project under version control, stamp a code hash into results/dataset_meta.json, and rebuild data/dataset_swing.parquet with the current code/build_dataset.py (the builder on disk is newer than the dataset and writes a column the dataset lacks).",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  }
+ ],
+ "counts": {
+  "High": 5,
+  "Medium": 8,
+  "Low": 6
+ },
+ "high_findings": [
+  "V-01 Objective/decision mismatch: maximising P(+5% before a 1.5xATR stop) anti-selects on the economics - P(hit) is below the break-even hit rate in all ten ATR deciles and 90.8% of the top-10 sits in the top decile (stop 21.6% against a 5% target).",
+  "V-02 No incremental value over atr_pct14: per-date Spearman 0.971; paired precision difference -0.0166 with 95% CI [-0.0286, -0.0044] (model significantly worse); paired plan-return difference +0.212pp CI [-0.051, +0.479] (spans zero); loses to random pooled (-0.158pp) and in the acceptance window (-0.548pp).",
+  "V-04 The documented champion-selection rule selects xgb_reg_rank_from2016, not logit_rank; the champion is 12th of 20 on the primary metric and 19th of 20 in the untouched acceptance window.",
+  "V-05 Survivorship essentially unrepaired: five-year panel survival is 100.0% for the 2000, 2005 and 2010 cohorts; dead rows are 0.65% of matured rows and none pre-2017; the precision claim rests on a survivor panel.",
+  "V-06 Every failure path in run_daily.sh returns before monitor.py runs, so the freshness RED - the only safety control on a published trading list - is bypassed by exactly the event it exists to detect."
+ ],
+ "replication": {
+  "method": "Own metric code (code/v_01_replicate.py), no import from code/wf_swing.py, recomputing the floored daily top-10 from validation/wf_preds/<config>.parquet joined to data/dataset_swing.parquet.",
+  "tolerance": "precision +/-0.002, net plan return +/-0.02pp, lift +/-0.01",
+  "result": "EXACT. logit_rank and bench_atr, pooled and all ten OOS folds and the acceptance window: max |precision difference| 0.00000, max |plan-return difference| 0.0000pp, day counts identical (607 pooled, 240 acceptance), and the month-block bootstrap CI reproduced to three decimals ([-0.696%, +0.197%]).",
+  "pooled_logit_rank": {
+   "prec": 0.71021,
+   "base": 0.36966,
+   "lift": 1.92127,
+   "ret_pct": -0.2467,
+   "ret_ci_pct": [
+    -0.6957,
+    0.1973
+   ],
+   "days": 607
+  },
+  "pooled_bench_atr": {
+   "prec": 0.72685,
+   "base": 0.36966,
+   "lift": 1.96628,
+   "ret_pct": -0.4587,
+   "ret_ci_pct": [
+    -0.9459,
+    -0.0132
+   ],
+   "days": 607
+  },
+  "acceptance_logit_rank": {
+   "prec": 0.76333,
+   "ret_pct": -0.6517,
+   "days": 240
+  },
+  "production_path": {
+   "method": "Reloaded models/final_y_p5_h10.joblib, rebuilt the 89 rank inputs for 2026-09-04 with own code (within-date ranks; expanding percentile for the 17 date-level features), re-scored all 2,962 names.",
+   "spearman_200_random_rows": 0.999994,
+   "pearson_200": 0.9999995,
+   "spearman_all_2962": 0.9999988,
+   "max_abs_score_diff": 0.00035637,
+   "top10_symbols_identical": true,
+   "note": "The residual 3.6e-4 arises only on rows with NaN features, where the unsaved training medians had to be substituted - see V-10."
+  },
+  "data_hand_traces": "Three random (fdate, symbol) rows (BALL 2019-09-20, MO 2021-11-16, BKR 2005-11-15) recomputed from data/panel.parquet: r_21d, atr_pct14, px_52wh, log_dv20, entry_open, stop_pct_atr, y_p5_h10, plan_ret_p5_h10, exit_k_p5_h10 and mfe_10 all matched to float32 precision (max |difference| 1.4e-6 on a price level, 8e-8 on a ratio).",
+  "card_spot_checks": "10 of 10 numbers on MODEL_CARD.json tie exactly to results/walkforward_swing.json, results/dataset_meta.json, results/pbo_swing.json and results/champion.json."
+ },
+ "sections": {
+  "conceptual_soundness": "The triple-barrier label fits the owner's plan, but a BINARY classifier on it is the wrong estimand: economics are p*T-(1-p)*S with S varying 6x across names, so maximising P(hit) anti-selects on payoff. P(hit) is below break-even in all ten ATR deciles. The capability-ranker fallback was pre-registered, but carries no gate or benchmark of its own; given one, it fails.",
+  "data_quality": "PIT integrity verified: three hand traces from raw bars match to float32 precision; all seven shift(-k) uses sit in the label block and are excluded from features by prefix plus META_COLS; earnings use the EDGAR acceptance date <= formation. Two real defects: survivorship unrepaired pre-2017 (100% five-year survival) and a centred 21-day median in the trading-date grid.",
+  "implementation": "Replication exact on metrics, near-exact on the production re-score (Spearman 0.999994, identical top-10). Defects: the joblib omits the imputation medians and raises on the 49.3% of live rows with a NaN; published target/stop are on the close basis while every metric is next-open; the earnings screen reads 48.4% unknown as 'no earnings'; the builder is newer than its own dataset.",
+  "replication": "Pooled, per-year and acceptance metrics for logit_rank and bench_atr reproduced with independent code to 0.00000 on precision and 0.0000pp on plan return, inside a stated tolerance of +/-0.002 and +/-0.02pp; the month-block CI reproduced to three decimals. Ten of ten MODEL_CARD numbers tie to source.",
+  "backtesting": "Pooled walk-forward top-10 net plan return -0.247% [-0.696, +0.197]; acceptance window -0.652%, 19th of 20 configurations. Decomposition: 71.0% hit at +5.11%, 22.0% stop at -14.84%, 7.0% time-exit at -8.76%. The realised break-even hit rate for that payoff mix is 0.724 against a delivered 0.710.",
+  "benchmarking": "The champion is a monotone transform of atr_pct14 (per-date Spearman 0.971). Paired month-block bootstrap: precision -0.0166 CI [-0.0286, -0.0044] (worse, significant); plan return +0.212pp CI [-0.051, +0.479] (not significant); vs random -0.158pp (wf), -0.548pp (acceptance). Inside ATR terciles the advantage is negative in the low and mid terciles.",
+  "sensitivity": "1,296 cells (cost 10/25/50bp x floor $10M/$50M x K 5/10/20 x T 3/5/10% x H 5/10/14 x four filter settings x two eras). No cell has a CI above zero. Best cell +0.528% at t=1.61 against a sqrt(2 ln 1296)=3.79 threshold (Bonferroni z 4.12); the largest |t| cells are negative (t=-5.0). The plan surface is monotone in T for the model, the ATR rank and random alike.",
+  "monitoring": "Freshness/coverage/stability layers are sensibly specified but bypassed on every failure path of the daily job. The outcomes RED threshold (90-day plan-return CI entirely below zero) will not fire at the model's own validated performance. No layer compares the list against the ATR rank, the only comparison that matters for the surviving use case.",
+  "governance": "Card arithmetic is accurate (10/10 spot checks) and the limitations are stated honestly. Three defects: the documented selection rule does not reproduce the champion; no version control and the builder is newer than its output; DEV section 8 is missing. Tier 2 fits the grid, but the right disposition is decommission or demote to a tool, not quarterly retrains."
+ },
+ "may_use": [
+  "As a documented negative result: evidence that the +5% target / 1.5xATR stop / 10-session plan is structurally unprofitable in the liquid US universe (P(hit) below break-even in every ATR decile).",
+  "As evidence for the owner's own plan design: wider targets and longer holds dominate tight-target/wide-stop combinations, and gap-ups are worth vetoing - both reproducible without the model.",
+  "As a research artefact and a worked example of a pre-registered gate honestly failed."
+ ],
+ "must_not": [
+  "Rank names for entry, or be consumed as a daily candidate list, in any sleeve.",
+  "Be described as a 'capability ranker' without the atr_pct14 control: the paired test says the model is significantly worse than that one free variable on precision.",
+  "Quote precision 0.710 or lift 1.92x as a property of the model - the ATR rank delivers 0.727 and 1.97x, and both are measured on a panel with 100% five-year survival before 2017.",
+  "Use the published target_px / stop_px as order levels (they are computed off the last close, not the next open).",
+  "Rely on the earnings screen (vacuous for 48.4% of the screened list) or on 'no RED on the monitor' as evidence the model is working."
+ ],
+ "top_findings": [
+  "The model is atr_pct14 in an 89-feature costume: per-date rank correlation 0.971, and on the one gate it passes it is SIGNIFICANTLY WORSE than that single free variable (paired precision -0.0166, CI [-0.029, -0.004]). The capability-ranker use case is not supported.",
+  "The estimand is wrong by construction: maximising P(+5% before a 1.5xATR stop) anti-selects on the economics, because break-even rises with volatility faster than the hit rate does. P(hit) is below break-even in all ten ATR deciles, so no learner on this label can pay - and 1,296 sensitivity cells produce not one CI above zero.",
+  "The documented champion-selection rule selects a different model (xgb_reg_rank_from2016); logit_rank ranks 12th of 20 on the primary metric and 19th of 20 in the untouched acceptance window, so the champion was in effect selected on the secondary gate after the primary one failed."
+ ]
+}
