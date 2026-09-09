@@ -12,7 +12,7 @@ cfg_name = sys.argv[1]; NOSCORE = "--no-score" in sys.argv
 def J(p, default=None):
     p = p if os.path.isabs(p) else os.path.join(RES, p)
     return json.load(open(p)) if os.path.exists(p) else default
-wf = J("walkforward_swing.json"); wf2 = J("knockout_swing.json", {}) or {}
+wf = J("walkforward_swing.json"); wf2 = {k: v for k, v in (J("knockout_swing.json", {}) or {}).items() if isinstance(v, dict) and "pooled" in v}
 if cfg_name not in wf: raise SystemExit(f"{cfg_name} not in walkforward_swing.json")
 import wf_swing as W
 ds = W.load_dataset(); C = W.configs(ds); cfg = C[cfg_name]

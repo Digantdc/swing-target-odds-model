@@ -36,7 +36,7 @@ if ko:
     base = ko.get("ko_base", {}).get("pooled", {}).get("floored", {}).get("top10", {})
     out.append("**Block knock-out** (same protocol, OOS 2020–2025, XGBoost classifier on ranks; deltas vs the all-feature baseline `ko_base`):\n\n| removed block | Δ precision@10 | Δ net plan return@10 | Δ AUC |\n|---|---|---|---|")
     for k, v in ko.items():
-        if k == "ko_base": continue
+        if k == "ko_base" or not isinstance(v, dict) or "pooled" not in v: continue
         p = v["pooled"]["floored"]["top10"]; out.append(f"| {k} | {p.get('prec', 0) - base.get('prec', 0):+.3f} | {(p.get('ret_mean', 0) - base.get('ret_mean', 0))*100:+.2f}pp | {v['pooled']['screen'].get('auc', 0) - ko['ko_base']['pooled']['screen'].get('auc', 0):+.3f} |")
     out.append("")
 # ---------------- 7 methodology & alternatives

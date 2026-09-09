@@ -75,6 +75,7 @@ Reading: the unconditional plan is close to zero or negative net of costs in mos
 
 
 
+
 ## 6. Feature engineering, correlation and segmentation evidence (`results/FEATURE_AUDIT.md`, `results/feature_audit.json`)
 
 Univariate strength on the production-floored universe, per-date Spearman IC against the plan return (month-block CI), IC against the 10-day direction, AUC against the hit label, sign consistency across years:
@@ -107,12 +108,24 @@ Univariate strength on the production-floored universe, per-date Spearman IC aga
 
 **Core set.** 30 representatives (`results/feature_audit.json['core_features']`) — used by the `*_core30` configurations; the champion uses 89 features.
 
+**Block knock-out** (same protocol, OOS 2020–2025, XGBoost classifier on ranks; deltas vs the all-feature baseline `ko_base`):
+
+| removed block | Δ precision@10 | Δ net plan return@10 | Δ AUC |
+|---|---|---|---|
+| ko_no_reversal | -0.004 | -0.09pp | +0.002 |
+| ko_no_position | -0.002 | +0.01pp | +0.001 |
+| ko_no_volume | -0.003 | -0.05pp | +0.003 |
+| ko_no_events | +0.006 | +0.01pp | +0.002 |
+| ko_no_regime | -0.018 | -0.07pp | -0.003 |
+| xgb_rank_core | +0.001 | +0.17pp | -0.002 |
+
 ## 7. Methodology and alternatives considered (`results/walkforward_swing.json`, `results/trial_ledger.jsonl`)
 
 Every configuration on identical chronological folds (expanding walk-forward, annual refits 2016–2025, 50-day purge+embargo, acceptance window 2025-09→2026-08 scored once). Production-floored (≥$10M/day) daily top-10; `ret@10` = mean net plan return per trade under the owner's plan unless the row says otherwise; CI = month-block bootstrap.
 
 | configuration | learner | inputs | label | AUC | prec@10 | base | lift | ret@10 | 95% CI | accept ret@10 | years > ATR bench | G-A | G-B |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| xgb_rank_p10h14 | xgb | 89 ranks | y_p10_h14 | 0.743 | 0.592 | 0.190 | 3.11 | +0.36% | [-0.36%, +1.17%] | +0.51% | 8/10 | pass | fail |
 | xgb_reg_rank_from2016 | xgb_reg | 89 ranks from 2016 | y_p5_h10 | 0.508 | 0.410 | 0.370 | 1.11 | +0.00% | [-0.28%, +0.25%] | +0.56% | 7/10 | fail | fail |
 | xgb_reg_rank_p10h14 | xgb_reg | 89 ranks | y_p10_h14 | 0.500 | 0.245 | 0.190 | 1.29 | -0.02% | [-0.43%, +0.38%] | +0.66% | 7/10 | fail | fail |
 | rule_m011_mom | rule | 4 levels | y_p5_h10 | 0.504 | 0.533 | 0.370 | 1.44 | -0.06% | [-0.35%, +0.23%] | +0.30% | 6/10 | pass | fail |
@@ -120,21 +133,31 @@ Every configuration on identical chronological folds (expanding walk-forward, an
 | xgb_reg_rank | xgb_reg | 89 ranks | y_p5_h10 | 0.485 | 0.330 | 0.370 | 0.89 | -0.09% | [-0.29%, +0.14%] | +0.21% | 7/10 | fail | fail |
 | bench_random | random | 1 levels | y_p5_h10 | 0.500 | 0.376 | 0.370 | 1.02 | -0.09% | [-0.31%, +0.15%] | -0.10% | 7/10 | fail | fail |
 | xgb_reg_rank_nomom | xgb_reg | 67 ranks | y_p5_h10 | 0.495 | 0.330 | 0.370 | 0.89 | -0.09% | [-0.29%, +0.12%] | +0.27% | 5/10 | fail | fail |
+| xgb_rank_from2021 | xgb | 89 ranks from 2021 | y_p5_h10 | 0.576 | 0.517 | 0.370 | 1.40 | -0.12% | [-0.45%, +0.19%] | -0.56% | 7/10 | fail | fail |
 | xgb_reg_rank_from2009 | xgb_reg | 89 ranks from 2009 | y_p5_h10 | 0.495 | 0.324 | 0.370 | 0.88 | -0.14% | [-0.36%, +0.07%] | +0.22% | 6/10 | fail | fail |
 | xgb_reg_rank_floor | xgb_reg | 89 ranks | y_p5_h10 | 0.488 | 0.332 | 0.370 | 0.90 | -0.15% | [-0.40%, +0.14%] | +0.01% | 6/10 | fail | fail |
 | xgb_reg_rank_p3h5 | xgb_reg | 89 ranks | y_p3_h5 | 0.478 | 0.350 | 0.432 | 0.81 | -0.19% | [-0.35%, -0.05%] | -0.11% | 5/10 | fail | fail |
 | bench_r5d_rev | bench | 1 levels | y_p5_h10 | 0.525 | 0.612 | 0.370 | 1.65 | -0.22% | [-0.63%, +0.15%] | +0.07% | 8/10 | pass | fail |
 | **logit_rank** | logit | 89 ranks | y_p5_h10 | 0.692 | 0.710 | 0.370 | 1.92 | -0.25% | [-0.70%, +0.20%] | -0.65% | 7/10 | pass | fail |
 | bench_accel | bench | 1 levels | y_p5_h10 | 0.501 | 0.571 | 0.370 | 1.54 | -0.25% | [-0.55%, +0.09%] | -0.04% | 5/10 | pass | fail |
+| xgb_raw | xgb | 89 levels | y_p5_h10 | 0.680 | 0.724 | 0.370 | 1.96 | -0.27% | [-0.71%, +0.17%] | -0.19% | 7/10 | pass | fail |
 | bench_rs1m | bench | 1 levels | y_p5_h10 | 0.479 | 0.607 | 0.370 | 1.64 | -0.34% | [-0.63%, -0.05%] | +0.04% | 5/10 | pass | fail |
 | bench_mom_score | bench | 1 levels | y_p5_h10 | 0.481 | 0.640 | 0.370 | 1.73 | -0.36% | [-0.76%, +0.00%] | -0.41% | 4/10 | pass | fail |
+| xgb_rank_novol | xgb | 70 ranks | y_p5_h10 | 0.674 | 0.704 | 0.370 | 1.91 | -0.38% | [-0.83%, -0.00%] | -0.14% | 5/10 | pass | fail |
+| xgb_rank_floor | xgb | 89 ranks | y_p5_h10 | 0.683 | 0.714 | 0.370 | 1.93 | -0.39% | [-0.85%, +0.07%] | -0.38% | 6/10 | pass | fail |
 | xgb_rank | xgb | 89 ranks | y_p5_h10 | 0.682 | 0.718 | 0.370 | 1.94 | -0.40% | [-0.82%, +0.01%] | -0.10% | 7/10 | pass | fail |
 | xgb3_rank | xgb3 | 89 ranks | y_p5_h10 | 0.658 | 0.715 | 0.370 | 1.94 | -0.40% | [-0.93%, +0.05%] | -0.10% | 4/10 | pass | fail |
 | bench_rvol21 | bench | 1 levels | y_p5_h10 | 0.681 | 0.673 | 0.370 | 1.82 | -0.41% | [-0.88%, +0.05%] | -0.25% | 5/10 | pass | fail |
+| xgb_rank_from2003 | xgb | 89 ranks from 2003 | y_p5_h10 | 0.682 | 0.720 | 0.370 | 1.95 | -0.41% | [-0.86%, -0.00%] | -0.29% | 6/10 | pass | fail |
+| xgb_rank_from2009 | xgb | 89 ranks from 2009 | y_p5_h10 | 0.675 | 0.724 | 0.370 | 1.96 | -0.42% | [-0.87%, +0.00%] | -0.56% | 6/10 | pass | fail |
+| xgb_rank_from2016 | xgb | 89 ranks from 2016 | y_p5_h10 | 0.658 | 0.675 | 0.370 | 1.83 | -0.43% | [-0.93%, +0.00%] | -0.30% | 4/10 | pass | fail |
 | bench_atr | bench | 1 levels | y_p5_h10 | 0.699 | 0.727 | 0.370 | 1.97 | -0.46% | [-0.95%, -0.01%] | -0.71% | 0/10 | pass | fail |
+| rf_rank | rf | 89 ranks | y_p5_h10 | 0.692 | 0.714 | 0.370 | 1.93 | -0.48% | [-0.93%, -0.04%] | -0.74% | 5/10 | pass | fail |
 | xgbrank_ndcg | xgbrank | 89 ranks | y_p5_h10 | 0.648 | 0.716 | 0.370 | 1.94 | -0.49% | [-0.97%, -0.06%] | -0.10% | 5/10 | pass | fail |
+| xgb_rank_nomom | xgb | 67 ranks | y_p5_h10 | 0.684 | 0.713 | 0.370 | 1.93 | -0.50% | [-0.93%, -0.12%] | -0.25% | 4/10 | pass | fail |
+| xgb_rank_p3h5 | xgb | 89 ranks | y_p3_h5 | 0.684 | 0.759 | 0.432 | 1.76 | -0.66% | [-0.95%, -0.40%] | -0.61% | 3/10 | pass | fail |
 
-20 configurations here + 0 knock-out runs; ledger entries 32. **Champion:** `logit_rank` — documented negative result (no edge over the ATR% rank; validation NOT FIT); selection rule: Rule actually applied (C2): G-B failed for every configuration, so the SPEC §0 fallback was invoked and the champion was chosen for the capability (hit-rate) use by the pre-registered parsimony rule — the simplest classifier (logit) unless a challenger beats it by ≥2pp precision with a CI above it and no year worse by >5pp (xgb_rank +0.8pp: not promoted). Under the profit rule ('best pooled floored ret@10') the winner would be xgb_reg_rank_from2016 at +0.00% — indistinguishable from random. Lane V then showed the ATR% rank beats the champion on precision (paired CI excluding zero), so no ML champion is fit for either use..
+31 configurations here + 8 knock-out runs; ledger entries 43. **Champion:** `logit_rank` — documented negative result (no edge over the ATR% rank; validation NOT FIT); selection rule: Rule actually applied (C2): G-B failed for every configuration, so the SPEC §0 fallback was invoked and the champion was chosen for the capability (hit-rate) use by the pre-registered parsimony rule — the simplest classifier (logit) unless a challenger beats it by ≥2pp precision with a CI above it and no year worse by >5pp (xgb_rank +0.8pp: not promoted). Under the profit rule ('best pooled floored ret@10') the winner would be xgb_reg_rank_from2016 at +0.00% — indistinguishable from random. Lane V then showed the ATR% rank beats the champion on precision (paired CI excluding zero), so no ML champion is fit for either use..
 
 **Rejected alternatives, with the evidence:** hit-rate classifiers (XGBoost/logit/RF/3-class/rank:ndcg) rank the hit rate at ~1.9× lift but lose money under the plan (−0.25% to −0.49% per trade) because they select the highest-ATR names, whose 1.5×ATR stop costs 3× the +5% target; plan-return regressors (XGBoost on 89/30 ranks, ridge on 8/30/89 ranks) sit at −0.14% to +0.09% with every CI spanning zero — indistinguishable from the random benchmark (−0.09%); training from 2009 or 2016 instead of 1998 does not help (−0.14% / +0.00%); the +3%/5-session label is negative with a CI below zero even with a model fitted to it; the +10%/14-session label lifts every configuration by ~0.1–0.4pp but none to a CI above zero. Neural networks and quantum methods were not built: with a rank IC of 0.005–0.03 the ceiling is the label noise, not the learner (M-001 v4 methods assessment applies).
 
@@ -143,7 +166,7 @@ Every configuration on identical chronological folds (expanding walk-forward, an
 - **CSCV probability of backtest overfitting** across 20 configurations on the daily floored top-10 plan-return series (8 blocks, 70 combinations): **PBO = 0.31**; the in-sample best (`xgb_reg_rank_from2016`) has an out-of-sample rank median of 0.62.
 - **Deflated Sharpe** of the in-sample best series: probability 0.05 that its Sharpe (0.001 per entry day, T=607) beats the expected maximum of 32 zero-skill trials.
 - **Train vs out-of-sample:** the production fit's in-sample AUC/precision is recorded in `results/scores_meta.json` ({'auc': 0.6958791289366002, 'n': 520133, 'note': 'in-sample (training rows, every 5th) — compare with the walk-forward OOS AUC'}); walk-forward OOS AUC 0.692.
-- **Multiple testing:** 32 logged trials; with the honest deflation rule (√(2 ln M) ≈ 2.6 standard errors) no configuration's plan-return advantage over random survives.
+- **Multiple testing:** 43 logged trials; with the honest deflation rule (√(2 ln M) ≈ 2.7 standard errors) no configuration's plan-return advantage over random survives.
 - **Capacity:** the parsimonious ridge (8 and 30 features) and the 500-tree XGBoost land in the same band — the performance-vs-capacity curve is flat, the signature of label noise rather than under-fitting.
 
 ## 10. Performance
@@ -241,4 +264,4 @@ Owner/developer/approver: Digant (single-person shop; independence by role and s
 ## 18. Appendices
 Feature dictionary `results/feature_dictionary.json` · exclusion funnel `results/filter_funnel.json` · dataset profile `results/dataset_meta.json` · trial ledger `results/trial_ledger.jsonl` and `experiments.log` · reproduction: `python3 code/build_dataset.py && zsh code/run_wf_master.sh && python3 code/c_calib_pbo.py && python3 code/finalize.py logit_rank` · glossary: ATR14 = Wilder average true range over 14 sessions as a share of the close; plan return = realised return of the owner's exit plan net of cost; lift = precision in a bin / the cohort base rate; PBO = probability of backtest overfitting (CSCV).
 
-_Rendered 2026-09-08 02:39 by code/docs_dev.py from the logged results._
+_Rendered 2026-09-09 14:07 by code/docs_dev.py from the logged results._

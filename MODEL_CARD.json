@@ -132,8 +132,8 @@
   "purpose": "Rank liquid US names each day for the owner's swing plan (enter next open, +5% target, \u22121.5\u00d7ATR stop, 10-session time exit) so the top of the list is where he looks first.",
   "use": "Daily ranked list; the top-10 are candidates, subject to the screen (\u2265$10M/day, price \u2265$5, no earnings expected inside the window) and the pre-open gap veto; sizing is the owner's.",
   "business_need": "The owner trades this plan discretionarily from the Performance tab. Prior project tests found no directional edge at 5\u201310 sessions and a volatility-driven right tail; the need is a ranker that beats the ATR rank on the plan's net economics.",
-  "data_inputs": "3,161,755 name-days, 3,271 names, 1,995 formation dates 1998\u21922026 (every 4th session; every session from 2025-09); 89 features in the champion; labels = triple-barrier outcomes for T\u2208{3,5,10}% \u00d7 H\u2208{5,10,14} with a 1.5\u00d7ATR stop, net of 0.25% round trip.",
-  "methodology": "logit fitted on within-date rank inputs; chronological expanding walk-forward with annual refits (OOS 2016\u20132025), 50-day purge+embargo, untouched acceptance window 2025-09\u21922026-08; benchmarks = random, ATR%, rvol, Accel, RS 1m, momentum score, the M-011 momentum rule; challengers = logit, RF, XGBoost classifier/regressor/3-class/rank:ndcg, ridge on 8/30/89 ranks, training-window and label variants (20 configurations logged).",
+  "data_inputs": "3,164,631 name-days, 3,271 names, 1,996 formation dates 1998\u21922026 (every 4th session; every session from 2025-09); 89 features in the champion; labels = triple-barrier outcomes for T\u2208{3,5,10}% \u00d7 H\u2208{5,10,14} with a 1.5\u00d7ATR stop, net of 0.25% round trip.",
+  "methodology": "logit fitted on within-date rank inputs; chronological expanding walk-forward with annual refits (OOS 2016\u20132025), 50-day purge+embargo, untouched acceptance window 2025-09\u21922026-08; benchmarks = random, ATR%, rvol, Accel, RS 1m, momentum score, the M-011 momentum rule; challengers = logit, RF, XGBoost classifier/regressor/3-class/rank:ndcg, ridge on 8/30/89 ranks, training-window and label variants (38 configurations logged).",
   "how_built": "code/build_dataset.py (features+labels, hand-traced) \u2192 code/wf_swing.py (harness) \u2192 lanes Q/F/B/C (questions, feature audit, book backtest, calibration/PBO) \u2192 code/finalize.py \u2192 code/score_today.py + code/monitor.py in code/run_daily.sh.",
   "assumptions": [
    "Fills: entry at the next open; a gap through the stop fills at the open; the target is a limit filled at max(target, open); 0.25% round trip.",
@@ -148,7 +148,7 @@
    "Cadence (C9): walk-forward numbers are on every-4th-session cohorts; the measured cadence artefact is ~0.2pp, so configuration differences below ~0.3pp are not distinguishable.",
    "Structural (V-01): with a fixed +5% target and a volatility-scaled stop, break-even p* = S/(T+S) rises with volatility faster than the hit rate; P(hit) is below break-even in all ten ATR deciles \u2014 no learner on this label can pay."
   ],
-  "testing": "Walk-forward per year 2016\u20132025 + acceptance window; benchmarks and 20 challengers on identical folds; feature audit (univariate IC with CIs, clusters/VIF, PSI, decile tables, inside-ATR-tercile control, segmentation); book backtest (7\u00d7$8k, cooldown, sector cap) with sensitivity grid, scenarios, month-block Monte Carlo, deflated Sharpe; CSCV PBO 0.3142857142857143; calibration by decile per year; re-plan of the picks under 13 exit plans; block knock-outs.",
+  "testing": "Walk-forward per year 2016\u20132025 + acceptance window; benchmarks and 31 challengers on identical folds; feature audit (univariate IC with CIs, clusters/VIF, PSI, decile tables, inside-ATR-tercile control, segmentation); book backtest (7\u00d7$8k, cooldown, sector cap) with sensitivity grid, scenarios, month-block Monte Carlo, deflated Sharpe; CSCV PBO 0.3142857142857143; calibration by decile per year; re-plan of the picks under 13 exit plans; block knock-outs.",
   "performance": {
    "headline": [
     [
@@ -328,7 +328,7 @@
     {
      "label": "CSCV probability of backtest overfitting",
      "value": "0.31",
-     "vs": "20 configurations; deflated-Sharpe p 0.05"
+     "vs": "38 configurations; deflated-Sharpe p 0.05"
     }
    ],
    "caveats": [
@@ -589,7 +589,7 @@
   "open_high": 5,
   "open_medium": 8,
   "open_low": 6,
-  "oldest_open_days": 0.0
+  "oldest_open_days": 1.0
  },
  "artifacts": {
   "walkforward": "results/walkforward_swing.json",

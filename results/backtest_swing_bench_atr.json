@@ -21,7 +21,7 @@
   "whole_shares": true,
   "cost_roundtrip": 0.0025
  },
- "ts": "2026-09-07 22:27",
+ "ts": "2026-09-08 06:35",
  "eras": {
   "sampled": {
    "stats": {
@@ -63,7 +63,7 @@
      -0.017806708188419874
     ],
     "deflated_sharpe_p": 0.0,
-    "n_trials_for_dsr": 32
+    "n_trials_for_dsr": 43
    },
    "per_year": {
     "2016": {
@@ -401,8 +401,8 @@
      -0.7236404252184772,
      0.2495756861069304
     ],
-    "deflated_sharpe_p": 3.643221578622322e-249,
-    "n_trials_for_dsr": 32
+    "deflated_sharpe_p": 3.8425673899089905e-277,
+    "n_trials_for_dsr": 43
    },
    "per_year": {
     "2025": {
@@ -576,10 +576,10 @@
   }
  },
  "label_replication_check": {
-  "n": 110333,
+  "n": 92163,
   "max_abs_ret_diff": 0.226935014128685,
-  "share_ret_diff_gt_1e-4": 9.063471490850425e-05,
-  "exit_k_match": 0.9997280958552744
+  "share_ret_diff_gt_1e-4": 0.0001193537536755531,
+  "exit_k_match": 0.9996310883977301
  },
  "cadence_note": "2016-2025 rows are every 4th session, so the sampled-era book only gets an entry opportunity every 4th session: exposure, trades/week and turnover are LOWER than a live daily book would deliver. The acceptance window (2025-09>2026-08) runs at the true daily cadence and is the honest cadence read."
 }

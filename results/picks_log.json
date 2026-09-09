@@ -10,70 +10,224 @@
      "rank": 1,
      "score": 0.6759504,
      "atr_pct": 0.13638018,
-     "close": 14.949999
+     "close": 14.949999,
+     "entry_open": 15.175,
+     "mfe": 0.19143327841845115,
+     "mae": -0.003624382207578325,
+     "sessions": 1,
+     "ret_now": 0.17034596375617794,
+     "hit": 1,
+     "exit_k": 1,
+     "plan_ret": 0.04750000000000004,
+     "settled": true
     },
     {
      "symbol": "AXTI",
      "rank": 2,
      "score": 0.6751803,
      "atr_pct": 0.12999144,
-     "close": 61.64001
+     "close": 61.64001,
+     "entry_open": 64.48,
+     "mfe": 0.094758064516129,
+     "mae": -0.033653846153846145,
+     "sessions": 1,
+     "ret_now": 0.0787841191066998,
+     "hit": 1,
+     "exit_k": 1,
+     "plan_ret": 0.04750000000000004,
+     "settled": true
     },
     {
      "symbol": "UMAC",
      "rank": 3,
      "score": 0.6706923,
      "atr_pct": 0.100446194,
-     "close": 23.760002
+     "close": 23.760002,
+     "entry_open": 24.0,
+     "mfe": 0.08833333333333337,
+     "mae": -0.009999999999999898,
+     "sessions": 1,
+     "ret_now": 0.08250000000000002,
+     "hit": 1,
+     "exit_k": 1,
+     "plan_ret": 0.04750000000000004,
+     "settled": true
     },
     {
      "symbol": "AEHR",
      "rank": 5,
      "score": 0.66925156,
      "atr_pct": 0.11878954,
-     "close": 86.26
+     "close": 86.26,
+     "entry_open": 90.39,
+     "mfe": 0.0469078437880297,
+     "mae": -0.011616329239960144,
+     "sessions": 1,
+     "ret_now": 0.004425268281889716
     },
     {
      "symbol": "HYMC",
      "rank": 6,
      "score": 0.66604024,
      "atr_pct": 0.081736684,
-     "close": 22.690002
+     "close": 22.690002,
+     "entry_open": 22.45,
+     "mfe": 0.04320267260579058,
+     "mae": -0.011135857461024523,
+     "sessions": 1,
+     "ret_now": 0.022717149220490063
     },
     {
      "symbol": "WYFI",
      "rank": 7,
      "score": 0.66049373,
      "atr_pct": 0.12519503,
-     "close": 19.539999
+     "close": 19.539999,
+     "entry_open": 20.0,
+     "mfe": 0.05800000000000005,
+     "mae": -0.019999999999999907,
+     "sessions": 1,
+     "ret_now": 0.02849999999999997,
+     "hit": 1,
+     "exit_k": 1,
+     "plan_ret": 0.04750000000000004,
+     "settled": true
     },
     {
      "symbol": "MXL",
      "rank": 8,
      "score": 0.6594968,
      "atr_pct": 0.093108356,
-     "close": 62.740017
+     "close": 62.740017,
+     "entry_open": 64.59,
+     "mfe": 0.046253289982969514,
+     "mae": -0.026552097847964085,
+     "sessions": 1,
+     "ret_now": 0.02957114104350511
     },
     {
      "symbol": "LPTH",
      "rank": 10,
      "score": 0.6563074,
      "atr_pct": 0.1154061,
-     "close": 9.670001
+     "close": 9.670001,
+     "entry_open": 10.065,
+     "mfe": 0.07451564828613999,
+     "mae": -0.007451564828613977,
+     "sessions": 1,
+     "ret_now": 0.06805762543467475,
+     "hit": 1,
+     "exit_k": 1,
+     "plan_ret": 0.04750000000000004,
+     "settled": true
     },
     {
      "symbol": "LWLG",
      "rank": 12,
      "score": 0.6553348,
      "atr_pct": 0.08995494,
-     "close": 5.3499994
+     "close": 5.3499994,
+     "entry_open": 5.425,
+     "mfe": 0.05069124423963145,
+     "mae": -0.023963133640553025,
+     "sessions": 1,
+     "ret_now": 0.032258064516129004,
+     "hit": 1,
+     "exit_k": 1,
+     "plan_ret": 0.04750000000000004,
+     "settled": true
     },
     {
      "symbol": "NUAI",
      "rank": 15,
      "score": 0.65125585,
      "atr_pct": 0.08805931,
-     "close": 5.4100003
+     "close": 5.4100003,
+     "entry_open": 5.6,
+     "mfe": 0.19821428571428568,
+     "mae": 0.0,
+     "sessions": 1,
+     "ret_now": 0.1785714285714286,
+     "hit": 1,
+     "exit_k": 1,
+     "plan_ret": 0.04750000000000004,
+     "settled": true
+    }
+   ]
+  },
+  {
+   "as_of": "2026-09-08",
+   "champion": "logit_rank",
+   "picks": [
+    {
+     "symbol": "AXTI",
+     "rank": 1,
+     "score": 0.6949358,
+     "atr_pct": 0.116153315,
+     "close": 69.56001
+    },
+    {
+     "symbol": "FCEL",
+     "rank": 2,
+     "score": 0.68376344,
+     "atr_pct": 0.11919035,
+     "close": 17.760002
+    },
+    {
+     "symbol": "AEHR",
+     "rank": 3,
+     "score": 0.67251015,
+     "atr_pct": 0.111385934,
+     "close": 90.79001
+    },
+    {
+     "symbol": "UMAC",
+     "rank": 4,
+     "score": 0.672246,
+     "atr_pct": 0.0917899,
+     "close": 25.980001
+    },
+    {
+     "symbol": "SATL",
+     "rank": 5,
+     "score": 0.67059803,
+     "atr_pct": 0.07796389,
+     "close": 5.3499994
+    },
+    {
+     "symbol": "TE",
+     "rank": 6,
+     "score": 0.66735464,
+     "atr_pct": 0.096019164,
+     "close": 5.06
+    },
+    {
+     "symbol": "POET",
+     "rank": 7,
+     "score": 0.66394347,
+     "atr_pct": 0.070549645,
+     "close": 8.310001
+    },
+    {
+     "symbol": "FRMI",
+     "rank": 8,
+     "score": 0.6609373,
+     "atr_pct": 0.0847045,
+     "close": 5.7099996
+    },
+    {
+     "symbol": "MXL",
+     "rank": 9,
+     "score": 0.6582862,
+     "atr_pct": 0.08676534,
+     "close": 66.499985
+    },
+    {
+     "symbol": "WOLF",
+     "rank": 11,
+     "score": 0.65254295,
+     "atr_pct": 0.09231354,
+     "close": 28.879995
     }
    ]
   }

@@ -1,0 +1,585 @@
+{
+ "config": "xgb_rank_from2016",
+ "params": {
+  "K": 10,
+  "N": 7,
+  "T": 5,
+  "H": 10,
+  "stop": "atr1.5",
+  "floor": "10M",
+  "regime": "none",
+  "sector_cap": true,
+  "gap_veto": false,
+  "one_per_day": false,
+  "cooldown": 10,
+  "atr_max": null
+ },
+ "sizing": {
+  "slots_N": 7,
+  "usd_per_slot": 8000.0,
+  "book_usd": 56000.0,
+  "whole_shares": true,
+  "cost_roundtrip": 0.0025
+ },
+ "ts": "2026-09-08 06:35",
+ "eras": {
+  "sampled": {
+   "stats": {
+    "label": "xgb_rank_from2016 [sampled]",
+    "trades": 1726,
+    "sessions": 2431,
+    "first": "2016-01-07",
+    "last": "2025-09-08",
+    "pnl_usd": -39747.44056558331,
+    "book_usd": 56000.0,
+    "total_ret": -0.7097757243854163,
+    "ann_ret": -0.07357609319009663,
+    "cagr_compounded": -0.12035706749075314,
+    "sharpe_daily": -0.32715852356680075,
+    "max_dd": -1.0145502681330272,
+    "win_rate": 0.7143684820393974,
+    "target_hit_rate": 0.6929316520690918,
+    "mean_trade": -0.003053092947788213,
+    "median_trade": 0.04749999940395355,
+    "mean_trade_usd": -23.02864459187909,
+    "profit_factor": 0.9252842651601154,
+    "mean_hold_sessions": 3.707995365005794,
+    "stop_share": 0.20278099652375434,
+    "timeout_share": 0.10428736964078796,
+    "exposure": 0.37609449374155257,
+    "trades_per_week": 3.5499794323323735,
+    "turnover_x_per_yr": 25.474981793642826,
+    "ruin": false,
+    "min_equity_usd": 16006.543575084172,
+    "entry_days": 607,
+    "trades_per_entry_day": 2.843492586490939,
+    "cadence": "every 4th session entry days (training-era sampling) \u2014 rates are per entry day, not per calendar day",
+    "mean_trade_ci95": [
+     -0.007355353471240602,
+     0.0015454617060332565
+    ],
+    "ann_ret_ci95": [
+     -0.19930076808112432,
+     0.054407777705767574
+    ],
+    "deflated_sharpe_p": 0.0,
+    "n_trials_for_dsr": 43
+   },
+   "per_year": {
+    "2016": {
+     "trades": 126,
+     "pnl_usd": 33.01415818998822,
+     "ret_on_book": -0.015831741869878457,
+     "win_rate": 0.5158730158730159,
+     "mean_trade": 3.2916107946740727e-05,
+     "max_dd": -0.07947080045607254,
+     "sessions": 249
+    },
+    "2017": {
+     "trades": 152,
+     "pnl_usd": -2764.6555005389528,
+     "ret_on_book": -0.03294756781492669,
+     "win_rate": 0.625,
+     "mean_trade": -0.002310045265690669,
+     "max_dd": -0.15832826434194996,
+     "sessions": 251
+    },
+    "2018": {
+     "trades": 167,
+     "pnl_usd": 9351.269798979742,
+     "ret_on_book": 0.15437074658944777,
+     "win_rate": 0.688622754491018,
+     "mean_trade": 0.007172188810825705,
+     "max_dd": -0.17334584487237736,
+     "sessions": 251
+    },
+    "2019": {
+     "trades": 181,
+     "pnl_usd": 9677.314854381091,
+     "ret_on_book": 0.17270977364745865,
+     "win_rate": 0.7348066298342542,
+     "mean_trade": 0.006696724299423767,
+     "max_dd": -0.15477947573634676,
+     "sessions": 252
+    },
+    "2020": {
+     "trades": 193,
+     "pnl_usd": -4571.794571090816,
+     "ret_on_book": -0.08940520731947167,
+     "win_rate": 0.7409326424870466,
+     "mean_trade": -0.002993697599734667,
+     "max_dd": -0.2380134768957319,
+     "sessions": 253
+    },
+    "2021": {
+     "trades": 209,
+     "pnl_usd": -17483.391530884288,
+     "ret_on_book": -0.2686829855674903,
+     "win_rate": 0.7320574162679426,
+     "mean_trade": -0.010469030446270436,
+     "max_dd": -0.47562341867457403,
+     "sessions": 252
+    },
+    "2022": {
+     "trades": 200,
+     "pnl_usd": -27186.890431829703,
+     "ret_on_book": -0.4891437111353,
+     "win_rate": 0.7,
+     "mean_trade": -0.01710688019171357,
+     "max_dd": -0.6240785962135968,
+     "sessions": 251
+    },
+    "2023": {
+     "trades": 198,
+     "pnl_usd": 5686.9445110657225,
+     "ret_on_book": 0.16042128518036472,
+     "win_rate": 0.7929292929292929,
+     "mean_trade": 0.003499115410383151,
+     "max_dd": -0.3156108088262076,
+     "sessions": 250
+    },
+    "2024": {
+     "trades": 204,
+     "pnl_usd": -6402.359611142614,
+     "ret_on_book": -0.22811585124698913,
+     "win_rate": 0.7745098039215687,
+     "mean_trade": -0.005275615529778103,
+     "max_dd": -0.26486060938744077,
+     "sessions": 252
+    },
+    "2025": {
+     "trades": 96,
+     "pnl_usd": -6086.892242713477,
+     "ret_on_book": -0.07315046484864446,
+     "win_rate": 0.7708333333333334,
+     "mean_trade": -0.007936810953348564,
+     "max_dd": -0.15340775847071145,
+     "sessions": 170
+    }
+   },
+   "stress": {
+    "worst_sessions": [
+     {
+      "date": "2020-03-16",
+      "ew_ret": -0.12881147861480713,
+      "book_pnl_that_day": -1148.333603111715,
+      "book_ret_that_day": -0.020505957198423484,
+      "book_ret_next_10": 0.03557093752584335
+     },
+     {
+      "date": "2020-03-12",
+      "ew_ret": -0.11002067476511002,
+      "book_pnl_that_day": 85.75991821289062,
+      "book_ret_that_day": 0.0015314271109444755,
+      "book_ret_next_10": 0.03880212793113604
+     },
+     {
+      "date": "2020-03-18",
+      "ew_ret": -0.10601422190666199,
+      "book_pnl_that_day": -493.1197853088379,
+      "book_ret_that_day": -0.008805710451943534,
+      "book_ret_next_10": 0.020383464109514925
+     },
+     {
+      "date": "2020-03-09",
+      "ew_ret": -0.09918491542339325,
+      "book_pnl_that_day": -2459.195890739845,
+      "book_ret_that_day": -0.04391421233464009,
+      "book_ret_next_10": -0.05154947648875763
+     },
+     {
+      "date": "2020-06-11",
+      "ew_ret": -0.07533004879951477,
+      "book_pnl_that_day": -418.93406526157537,
+      "book_ret_that_day": -0.0074809654510995605,
+      "book_ret_next_10": -0.04737172927937931
+     },
+     {
+      "date": "2020-03-11",
+      "ew_ret": -0.060612279921770096,
+      "book_pnl_that_day": -921.9201431274414,
+      "book_ret_that_day": -0.01646285969870431,
+      "book_ret_next_10": 0.01999262149698592
+     },
+     {
+      "date": "2020-04-01",
+      "ew_ret": -0.060520172119140625,
+      "book_pnl_that_day": -2029.6984090805054,
+      "book_ret_that_day": -0.03624461444786617,
+      "book_ret_next_10": 0.048858662190931046
+     },
+     {
+      "date": "2025-04-03",
+      "ew_ret": -0.058075711131095886,
+      "book_pnl_that_day": -519.9481509964719,
+      "book_ret_that_day": -0.009284788410651284,
+      "book_ret_next_10": 0.03831913417348157
+     },
+     {
+      "date": "2025-04-04",
+      "ew_ret": -0.05025786533951759,
+      "book_pnl_that_day": 0.0,
+      "book_ret_that_day": 0.0,
+      "book_ret_next_10": 0.025461269725479165
+     },
+     {
+      "date": "2022-06-13",
+      "ew_ret": -0.05001651868224144,
+      "book_pnl_that_day": -2888.6977296614114,
+      "book_ret_that_day": -0.05158388802966806,
+      "book_ret_next_10": 0.02302648407094057
+     }
+    ],
+    "mean_book_ret_on_worst_days": -0.0192751568912052,
+    "mean_book_ret_next_10": 0.015149349545617563
+   },
+   "mc_months": {
+    "n_month_blocks": 117,
+    "draws": 1000,
+    "median": -0.08246337084511915,
+    "p05": -0.418295869612725,
+    "p95": 0.21207752594966875,
+    "mean": -0.08097601357018024,
+    "P_lt_0": 0.673,
+    "P_lt_-10pct": 0.451,
+    "P_gt_+20pct": 0.064,
+    "mean_monthly_pnl_usd": -339.7217142357611,
+    "sd_monthly_pnl_usd": 3096.9368108515737
+   },
+   "spy": {
+    "label": "SPY buy&hold",
+    "sessions": 2306,
+    "first": "2016-07-06",
+    "last": "2025-09-08",
+    "total_ret": 2.593233441682397,
+    "ann_ret": 0.2833889103659861,
+    "cagr_compounded": 0.15001505340593235,
+    "sharpe_daily": 0.8557908324330306,
+    "max_dd": -0.33717249624521173,
+    "pnl_usd": 145221.07273421422
+   },
+   "ew_bh": {
+    "label": "EW panel index buy&hold",
+    "sessions": 2431,
+    "first": "2016-01-07",
+    "last": "2025-09-08",
+    "total_ret": 1.8660387992858887,
+    "ann_ret": 0.19343553164131796,
+    "cagr_compounded": 0.11532735824584961,
+    "sharpe_daily": 0.6151543934641823,
+    "max_dd": -0.42754173278808594,
+    "pnl_usd": 104498.17276000977
+   },
+   "scenarios": {
+    "2016-17 melt-up": {
+     "trades": 278,
+     "sessions": 500,
+     "win_rate": 0.5755395683453237,
+     "mean_trade": -0.0012481275208046485,
+     "book_ret": -0.04877930968480515,
+     "book_pnl_usd": -2731.6413423490885,
+     "max_dd": -0.20148439872355697,
+     "stop_share": 0.30935251798561153,
+     "spy_ret": 0.3118093687810557
+    },
+    "2018Q4 selloff": {
+     "trades": 36,
+     "sessions": 70,
+     "win_rate": 0.5277777777777778,
+     "mean_trade": -0.0303547785927852,
+     "book_ret": -0.1722970688686915,
+     "book_pnl_usd": -9648.635856646724,
+     "max_dd": -0.17176252425470168,
+     "stop_share": 0.4722222222222222,
+     "spy_ret": -0.13986854145685057
+    },
+    "2020 crash+rebound": {
+     "trades": 73,
+     "sessions": 104,
+     "win_rate": 0.7808219178082192,
+     "mean_trade": -0.004145138731149778,
+     "book_ret": -0.032521891016483354,
+     "book_pnl_usd": -1821.225896923068,
+     "max_dd": -0.18373886951652119,
+     "stop_share": 0.1643835616438356,
+     "spy_ret": -0.038818481457504994
+    },
+    "2021-22 speculative bust": {
+     "trades": 205,
+     "sessions": 253,
+     "win_rate": 0.7170731707317073,
+     "mean_trade": -0.01448658394013963,
+     "book_ret": -0.4008181128465573,
+     "book_pnl_usd": -22445.814319407207,
+     "max_dd": -0.4894789491888867,
+     "stop_share": 0.17560975609756097,
+     "spy_ret": 0.21177759147554776
+    },
+    "2022 bear": {
+     "trades": 200,
+     "sessions": 251,
+     "win_rate": 0.7,
+     "mean_trade": -0.01710688019171357,
+     "book_ret": -0.4891437111353,
+     "book_pnl_usd": -27392.0478235768,
+     "max_dd": -0.6240785962135968,
+     "stop_share": 0.21,
+     "spy_ret": -0.18646388171396788
+    },
+    "2023-24 recovery": {
+     "trades": 402,
+     "sessions": 502,
+     "win_rate": 0.7835820895522388,
+     "mean_trade": -0.0009537331264150973,
+     "book_ret": -0.06769456606662438,
+     "book_pnl_usd": -3790.895699730965,
+     "max_dd": -0.3674550611467987,
+     "stop_share": 0.16666666666666666,
+     "spy_ret": 0.5824269008347462
+    }
+   },
+   "mc_trades": {
+    "trades_per_month_assumed": 15,
+    "n_trades_sampled_from": 1726,
+    "monthly_pnl_usd": {
+     "median": -217.92107229881393,
+     "p05": -5244.399979202941,
+     "p95": 4353.963310974534,
+     "mean": -309.993931261592,
+     "P_lt_0": 0.523
+    },
+    "annual_pnl_usd": {
+     "median": -4568.269220599138,
+     "p05": -22249.645839683602,
+     "p95": 12092.713884400426,
+     "mean": -4792.265888502721,
+     "P_lt_0": 0.682
+    }
+   },
+   "capacity": {
+    "share_slot_gt_10bp_of_dv20": 0.0,
+    "max_slot_bp_of_dv20": 7.987407684326172,
+    "median_slot_bp_of_dv20": 2.282573699951172
+   }
+  },
+  "accept": {
+   "stats": {
+    "label": "xgb_rank_from2016 [accept]",
+    "trades": 280,
+    "sessions": 243,
+    "first": "2025-09-02",
+    "last": "2026-08-19",
+    "pnl_usd": -29486.035175059456,
+    "book_usd": 56000.0,
+    "total_ret": -0.526536342411776,
+    "ann_ret": -0.5460376884270269,
+    "cagr_compounded": -0.5394675589825415,
+    "sharpe_daily": -1.6574989303548877,
+    "max_dd": -0.5840125318058369,
+    "win_rate": 0.7464285714285714,
+    "target_hit_rate": 0.7428571581840515,
+    "mean_trade": -0.013245254166291229,
+    "median_trade": 0.04749999940395355,
+    "mean_trade_usd": -105.3072684823552,
+    "profit_factor": 0.7368904708153523,
+    "mean_hold_sessions": 3.05,
+    "stop_share": 0.18571428571428572,
+    "timeout_share": 0.07142857142857142,
+    "exposure": 0.5020576131687243,
+    "trades_per_week": 5.761316872427983,
+    "turnover_x_per_yr": 41.42636538208414,
+    "ruin": false,
+    "min_equity_usd": 23295.298218873137,
+    "entry_days": 240,
+    "trades_per_entry_day": 1.1666666666666667,
+    "cadence": "every session (live cadence)",
+    "mean_trade_ci95": [
+     -0.027705086651441217,
+     -0.0004381095911950929
+    ],
+    "ann_ret_ci95": [
+     -1.1052793460518517,
+     -0.04242583654953077
+    ],
+    "deflated_sharpe_p": 3.4726917349446307e-298,
+    "n_trials_for_dsr": 43
+   },
+   "per_year": {
+    "2025": {
+     "trades": 112,
+     "pnl_usd": -21356.493402286986,
+     "ret_on_book": -0.4430908869924032,
+     "win_rate": 0.6964285714285714,
+     "mean_trade": -0.023905470526577637,
+     "max_dd": -0.4792770600310102,
+     "sessions": 85
+    },
+    "2026": {
+     "trades": 168,
+     "pnl_usd": -8129.541772772471,
+     "ret_on_book": -0.08344545541937483,
+     "win_rate": 0.7797619047619048,
+     "mean_trade": -0.006138443259433622,
+     "max_dd": -0.2724221713029315,
+     "sessions": 158
+    }
+   },
+   "stress": {
+    "worst_sessions": [
+     {
+      "date": "2025-10-10",
+      "ew_ret": -0.031117551028728485,
+      "book_pnl_that_day": -3534.838507810153,
+      "book_ret_that_day": -0.06312211621089558,
+      "book_ret_next_10": -0.04602589278889204
+     },
+     {
+      "date": "2026-06-05",
+      "ew_ret": -0.02417924255132675,
+      "book_pnl_that_day": -1678.0286676595856,
+      "book_ret_that_day": -0.029964797636778315,
+      "book_ret_next_10": -0.03624518338759932
+     },
+     {
+      "date": "2026-02-05",
+      "ew_ret": -0.021359886974096298,
+      "book_pnl_that_day": -2898.410872180174,
+      "book_ret_that_day": -0.05175733700321739,
+      "book_ret_next_10": 0.03443596950017965
+     },
+     {
+      "date": "2026-02-12",
+      "ew_ret": -0.020303616300225258,
+      "book_pnl_that_day": -1666.0192966461182,
+      "book_ret_that_day": -0.029750344582966395,
+      "book_ret_next_10": 0.10435829065131472
+     },
+     {
+      "date": "2026-03-12",
+      "ew_ret": -0.020282428711652756,
+      "book_pnl_that_day": -1772.5595607757568,
+      "book_ret_that_day": -0.03165284929956708,
+      "book_ret_next_10": 0.029756904154828637
+     },
+     {
+      "date": "2025-11-13",
+      "ew_ret": -0.020147524774074554,
+      "book_pnl_that_day": -3047.485613213109,
+      "book_ret_that_day": -0.05441938595023409,
+      "book_ret_next_10": 0.04152376892097865
+     },
+     {
+      "date": "2026-03-20",
+      "ew_ret": -0.01991913840174675,
+      "book_pnl_that_day": -26.21814905619209,
+      "book_ret_that_day": -0.0004681812331462873,
+      "book_ret_next_10": -0.043991221281346804
+     },
+     {
+      "date": "2026-03-27",
+      "ew_ret": -0.01817210391163826,
+      "book_pnl_that_day": -439.4517539541729,
+      "book_ret_that_day": -0.007847352749181658,
+      "book_ret_next_10": 0.020370942660778546
+     },
+     {
+      "date": "2025-11-17",
+      "ew_ret": -0.017998704686760902,
+      "book_pnl_that_day": -43.33976257599619,
+      "book_ret_that_day": -0.0007739243317142177,
+      "book_ret_next_10": 0.00022764393694262708
+     },
+     {
+      "date": "2026-05-15",
+      "ew_ret": -0.017446095123887062,
+      "book_pnl_that_day": 37.131137710233816,
+      "book_ret_that_day": 0.0006630560305398896,
+      "book_ret_next_10": -0.005787222628630006
+     }
+    ],
+    "mean_book_ret_on_worst_days": -0.02690932329671611,
+    "mean_book_ret_next_10": 0.009862399973855466
+   },
+   "mc_months": {
+    "n_month_blocks": 12,
+    "draws": 1000,
+    "median": -0.5035184872901134,
+    "p05": -1.009224983657729,
+    "p95": -0.10044605073012662,
+    "mean": -0.5208017925626418,
+    "P_lt_0": 0.985,
+    "P_lt_-10pct": 0.95,
+    "P_gt_+20pct": 0.001,
+    "mean_monthly_pnl_usd": -2457.1695979216306,
+    "sd_monthly_pnl_usd": 4420.915213434872
+   },
+   "spy": {
+    "label": "SPY buy&hold",
+    "sessions": 242,
+    "first": "2025-09-02",
+    "last": "2026-08-19",
+    "total_ret": 0.2144586232026029,
+    "ann_ret": 0.22332054978122284,
+    "cagr_compounded": 0.2242485893970223,
+    "sharpe_daily": 1.632448223750149,
+    "max_dd": -0.08884968175523855,
+    "pnl_usd": 12009.682899345762
+   },
+   "ew_bh": {
+    "label": "EW panel index buy&hold",
+    "sessions": 243,
+    "first": "2025-09-02",
+    "last": "2026-08-19",
+    "total_ret": 0.2814587354660034,
+    "ann_ret": 0.2918831330758554,
+    "cagr_compounded": 0.2932833433151245,
+    "sharpe_daily": 1.6774418223361869,
+    "max_dd": -0.09161156415939331,
+    "pnl_usd": 15761.689186096191
+   },
+   "scenarios": {
+    "acceptance 2025-09>2026-08": {
+     "trades": 280,
+     "sessions": 243,
+     "win_rate": 0.7464285714285714,
+     "mean_trade": -0.013245254166291229,
+     "book_ret": -0.5265363424117779,
+     "book_pnl_usd": -29486.035175059566,
+     "max_dd": -0.5840125318058369,
+     "stop_share": 0.18571428571428572,
+     "spy_ret": 0.21128453817329773
+    }
+   },
+   "mc_trades": {
+    "trades_per_month_assumed": 25,
+    "n_trades_sampled_from": 280,
+    "monthly_pnl_usd": {
+     "median": -2212.8491341595336,
+     "p05": -10220.696491937217,
+     "p95": 4776.664267541021,
+     "mean": -2484.721143409642,
+     "P_lt_0": 0.668
+    },
+    "annual_pnl_usd": {
+     "median": -31988.985817061715,
+     "p05": -57979.17948222156,
+     "p95": -5837.591941098149,
+     "mean": -31624.76428570548,
+     "P_lt_0": 0.979
+    }
+   },
+   "capacity": {
+    "share_slot_gt_10bp_of_dv20": 0.0,
+    "max_slot_bp_of_dv20": 7.960594177246094,
+    "median_slot_bp_of_dv20": 1.1714324951171875
+   }
+  }
+ },
+ "label_replication_check": {
+  "n": 107289,
+  "max_abs_ret_diff": 0.226935014128685,
+  "share_ret_diff_gt_1e-4": 0.0001118474400917149,
+  "exit_k_match": 0.9996924195397477
+ },
+ "cadence_note": "2016-2025 rows are every 4th session, so the sampled-era book only gets an entry opportunity every 4th session: exposure, trades/week and turnover are LOWER than a live daily book would deliver. The acceptance window (2025-09>2026-08) runs at the true daily cadence and is the honest cadence read."
+}

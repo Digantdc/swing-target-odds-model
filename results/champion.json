@@ -198,7 +198,7 @@
    "accept_ret_pct": -0.039997439831495285
   }
  ],
- "chosen": "2026-09-08 02:40",
+ "chosen": "2026-09-09 14:07",
  "selection_rule": "Rule actually applied (C2): G-B failed for every configuration, so the SPEC \u00a70 fallback was invoked and the champion was chosen for the capability (hit-rate) use by the pre-registered parsimony rule \u2014 the simplest classifier (logit) unless a challenger beats it by \u22652pp precision with a CI above it and no year worse by >5pp (xgb_rank +0.8pp: not promoted). Under the profit rule ('best pooled floored ret@10') the winner would be xgb_reg_rank_from2016 at +0.00% \u2014 indistinguishable from random. Lane V then showed the ATR% rank beats the champion on precision (paired CI excluding zero), so no ML champion is fit for either use.",
  "gates": {
   "GA_years_lift>=1.3": 10,
