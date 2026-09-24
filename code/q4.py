@@ -1,6 +1,6 @@
 """Q4 — holding window: (T,H) surface, when targets get hit, marginal value of days 1-5 / 6-10 / 11-14."""
-import sys, numpy as np, pandas as pd
-sys.path.insert(0, "<project root>/swing-odds-model/code")
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from q_common import *
 
 T_ = [3, 5, 10]; H_ = [5, 10, 14]

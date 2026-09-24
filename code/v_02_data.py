@@ -3,7 +3,7 @@
 data/panel.parquet with independent code; survivorship; cadence trap; PIT checks."""
 import os, json, numpy as np, pandas as pd
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCR="/private/tmp/claude-501/-Users-digant-Trading-View/e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad"
+SCR=os.environ.get("LF_SCRATCH", os.path.join(ROOT,"state","scratch"))
 rng=np.random.RandomState(20260908)
 COST=0.0025
 res={}

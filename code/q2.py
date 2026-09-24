@@ -1,6 +1,6 @@
 """Q2 — 1-4 week returns: continuation or reversal at the 1-14 day horizon?"""
-import sys, numpy as np, pandas as pd
-sys.path.insert(0, "<project root>/swing-odds-model/code")
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from q_common import *
 
 FEATS = ["r_2d", "r_5d", "r_10d", "r_21d"]

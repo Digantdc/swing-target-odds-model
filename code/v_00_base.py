@@ -2,7 +2,7 @@
 """LANE V - build a compact validation base: dataset columns needed + champion/benchmark OOS preds."""
 import os, numpy as np, pandas as pd
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCR="/private/tmp/claude-501/-Users-digant-Trading-View/e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad"
+SCR=os.environ.get("LF_SCRATCH", os.path.join(ROOT,"state","scratch"))
 os.makedirs(SCR,exist_ok=True)
 LAB=[f"{p}_{t}" for t in ["p3_h5","p3_h10","p3_h14","p5_h5","p5_h10","p5_h14","p10_h5","p10_h10","p10_h14"] for p in ("y","plan_ret")]
 COLS=["fdate","symbol","sector","log_dv20","log_price","atr_pct14","matured_14","daily","entry_open",

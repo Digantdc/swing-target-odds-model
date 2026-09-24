@@ -3,15 +3,15 @@
 <plist version="1.0">
 <dict>
   <key>Label</key><string>com.digant.swingodds.daily</string>
-  <key>ProgramArguments</key><array><string>/bin/zsh</string><string><project root>/swing-odds-model/code/run_daily.sh</string></array>
-  <key>WorkingDirectory</key><string><project root>/swing-odds-model</string>
-  <key>StandardOutPath</key><string><project root>/swing-odds-model/state/daily.log</string>
-  <key>StandardErrorPath</key><string><project root>/swing-odds-model/state/daily.log</string>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>__PROJECT_ROOT__/code/run_daily.sh</string></array>
+  <key>WorkingDirectory</key><string>__PROJECT_ROOT__</string>
+  <key>StandardOutPath</key><string>__PROJECT_ROOT__/state/daily.log</string>
+  <key>StandardErrorPath</key><string>__PROJECT_ROOT__/state/daily.log</string>
   <key>StartCalendarInterval</key>
   <array>
     <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>5</integer></dict>
     <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>5</integer></dict>
   </array>
-  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string><key>HOME</key><string>$HOME</string></dict>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string><key>HOME</key><string>__HOME__</string></dict>
 </dict>
 </plist>

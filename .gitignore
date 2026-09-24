@@ -2,5 +2,7 @@ data/
 validation/wf_preds/
 models/*.joblib
 state/*.log
+state/scratch/
+probe/*.parquet
 __pycache__/
 *.pyc

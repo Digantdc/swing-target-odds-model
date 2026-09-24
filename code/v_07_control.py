@@ -3,7 +3,7 @@
 (b) NaN rates on the live scoring rows. (c) accept-window ranking of every configuration."""
 import os, json, numpy as np, pandas as pd
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCR="/private/tmp/claude-501/-Users-digant-Trading-View/e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad"
+SCR=os.environ.get("LF_SCRATCH", os.path.join(ROOT,"state","scratch"))
 FLOOR=np.log(1e7)
 d=pd.read_parquet(os.path.join(SCR,"vbase.parquet"))
 d=d[(d.matured_14==1)&(d.log_dv20>=FLOOR)].copy()

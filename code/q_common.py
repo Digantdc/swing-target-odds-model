@@ -11,11 +11,12 @@ import numpy as np
 import pandas as pd
 
 warnings.filterwarnings("ignore")
-ROOT = "<project root>/swing-odds-model"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TV = os.path.dirname(ROOT)
 SMOKE = f"{ROOT}/data/dataset_swing_smoke.parquet"
 FULL = f"{ROOT}/data/dataset_swing.parquet"
-PANEL = "<project root>/growth-model/data/ohlcv_repaired.parquet"
-SCRATCH = "/private/tmp/claude-501/-Users-digant-Trading-View/e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad"
+PANEL = os.path.join(TV, "growth-model", "data", "ohlcv_repaired.parquet")
+SCRATCH = os.environ.get("LF_SCRATCH", os.path.join(ROOT, "state", "scratch"))
 FLOOR10 = float(np.log(1e7))
 FLOOR2 = float(np.log(2e6))
 DRAWS = 500

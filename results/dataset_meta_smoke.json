@@ -338,6 +338,6 @@
  "entry": "next session open (O1)",
  "step_days": 4,
  "daily_from": "2025-09-01",
- "source_panel": "<project root>/growth-model/data/ohlcv_repaired.parquet",
+ "source_panel": "<project root>/../growth-model/data/ohlcv_repaired.parquet",
  "smoke": true
 }

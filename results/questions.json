@@ -7,7 +7,7 @@
   "dates": 1801,
   "names": 3271,
   "span": "1998-01-02..2026-08-17",
-  "path": "<project root>/swing-odds-model/data/dataset_swing.parquet"
+  "path": "<project root>/data/dataset_swing.parquet"
  },
  "method": {
   "bootstrap": "month-block, 500 draws, calendar months of fdate",
@@ -63,7 +63,7 @@
     "dates": 1801,
     "names": 3271,
     "span": "1998-01-02..2026-08-17",
-    "path": "<project root>/swing-odds-model/data/dataset_swing.parquet"
+    "path": "<project root>/data/dataset_swing.parquet"
    },
    "floor10": {
     "label": ">=$10M/day",

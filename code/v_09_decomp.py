@@ -3,7 +3,7 @@
 objective/decision mismatch (maximise P(hit) => anti-select on the stop distance)."""
 import os, json, numpy as np, pandas as pd
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCR="/private/tmp/claude-501/-Users-digant-Trading-View/e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad"
+SCR=os.environ.get("LF_SCRATCH", os.path.join(ROOT,"state","scratch"))
 FLOOR=np.log(1e7)
 d=pd.read_parquet(os.path.join(SCR,"vbase.parquet"))
 d=d[(d.matured_14==1)&(d.log_dv20>=FLOOR)&(d.daily==0)&d.fyear.between(2016,2025)&d.p_logit_rank.notna()].copy()

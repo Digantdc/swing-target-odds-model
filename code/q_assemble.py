@@ -1,6 +1,6 @@
 """q_assemble.py — merge the six question parts into results/QUESTIONS.md + results/questions.json."""
-import sys, json, numpy as np
-sys.path.insert(0, "<project root>/swing-odds-model/code")
+import os, sys, json, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from q_common import SCRATCH, ROOT
 
 P = {k: json.load(open(f"{SCRATCH}/{k}.json")) for k in ["q1", "q2", "q3", "q4", "q4b", "q5", "q6"]}

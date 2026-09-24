@@ -1,6 +1,6 @@
 """Q5 — entry timing: next open vs signal-day close, the same-day leg, and the gap-up-at-entry veto."""
-import sys, numpy as np, pandas as pd
-sys.path.insert(0, "<project root>/swing-odds-model/code")
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from q_common import *
 
 df = load(["r_o1_c1", "r_o1_c5", "r_o1_c10", "gap_1d", "px_52wh", "px_sma200", "rs_1m",

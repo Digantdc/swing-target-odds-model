@@ -1,6 +1,6 @@
 """Q6 — trade forensics (reference only, never force-fit): the owner's Aug/Sep 2026 IBKR fills."""
-import sys, numpy as np, pandas as pd
-sys.path.insert(0, "<project root>/swing-odds-model/code")
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from q_common import *
 
 # (date, side, symbol, qty, price) — as supplied by the owner

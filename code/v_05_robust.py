@@ -2,7 +2,7 @@
 """LANE V lane 6 - robustness / sensitivity grid + multiple-testing correction."""
 import os, json, itertools, numpy as np, pandas as pd
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCR="/private/tmp/claude-501/-Users-digant-Trading-View/e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad"
+SCR=os.environ.get("LF_SCRATCH", os.path.join(ROOT,"state","scratch"))
 d=pd.read_parquet(os.path.join(SCR,"vbase.parquet"))
 d=d[(d.matured_14==1)&d.p_logit_rank.notna()].copy()
 d["gap"]=d.entry_open/np.exp(d.log_price)-1

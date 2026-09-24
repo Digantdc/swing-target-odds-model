@@ -27,7 +27,7 @@ print(str(d.date.max().date()))
 PYEOF
 )
 echo "$(ts) last settled US session: ${SESSION:-?}; dashboard panel ends: $HAVE"
-if [ -n "${SESSION:-}" ] && [ "$HAVE" \< "$SESSION" ] && [ "${FORCE_RUN:-0}" != "1" ]; then
+if [ -n "${SESSION:-}" ] && [[ "$HAVE" < "$SESSION" ]] && [ "${FORCE_RUN:-0}" != "1" ]; then
   echo "$(ts) dashboard panel not yet at the settled session -> rc 3 (retry later)"; RC=3; exit 3
 fi
 if [ -f "results/scores_meta.json" ] && [ "${FORCE_RUN:-0}" != "1" ]; then

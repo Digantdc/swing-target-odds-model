@@ -1,6 +1,6 @@
 """Q1 — Is the dashboard's Accel (RS 1m - RS 6m) alone a useful ranking for the owner's plan?"""
-import sys, numpy as np, pandas as pd
-sys.path.insert(0, "<project root>/swing-odds-model/code")
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from q_common import *
 
 FEATS = ["accel", "atr_pct14", "rs_1m", "rs_3m", "mom_score", "rvol_21"]

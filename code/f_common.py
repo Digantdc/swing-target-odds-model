@@ -8,8 +8,7 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DS = os.path.join(ROOT, "data", "dataset_swing.parquet")
-SCRATCH = os.environ.get("LF_SCRATCH", "/private/tmp/claude-501/-Users-digant-Trading-View/"
-                         "e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad/lf")
+SCRATCH = os.environ.get("LF_SCRATCH", os.path.join(ROOT, "state", "scratch", "lf"))
 os.makedirs(SCRATCH, exist_ok=True)
 META = json.load(open(os.path.join(ROOT, "results", "dataset_meta.json")))
 DICT = json.load(open(os.path.join(ROOT, "results", "feature_dictionary.json")))

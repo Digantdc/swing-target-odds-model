@@ -2,8 +2,8 @@
 Single-barrier plans are exact from mfe/mae (first touch of one barrier), gap-through ignored:
   A target+stop (dataset label)   B target only (no stop)   C stop only (no target)   D time exit only
 """
-import sys, numpy as np, pandas as pd
-sys.path.insert(0, "<project root>/swing-odds-model/code")
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from q_common import *
 
 df = load(["mfe_5", "mfe_10", "mfe_14", "mae_5", "mae_10", "mae_14", "r_o1_c5", "r_o1_c10",

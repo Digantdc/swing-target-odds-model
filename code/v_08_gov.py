@@ -2,7 +2,7 @@
 """LANE V lane 7 - governance: MODEL_CARD spot-checks vs the results files; doc completeness; screen behaviour."""
 import os, json, re, numpy as np, pandas as pd
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCR="/private/tmp/claude-501/-Users-digant-Trading-View/e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad"
+SCR=os.environ.get("LF_SCRATCH", os.path.join(ROOT,"state","scratch"))
 card=json.load(open(os.path.join(ROOT,"MODEL_CARD.json")))
 wf=json.load(open(os.path.join(ROOT,"results","walkforward_swing.json")))
 pbo=json.load(open(os.path.join(ROOT,"results","pbo_swing.json")))

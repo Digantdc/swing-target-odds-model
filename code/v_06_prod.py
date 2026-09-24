@@ -5,7 +5,7 @@ compare with results/scores_today.csv; then missing-input and boundary tests. Wr
 import os, json, bisect, numpy as np, pandas as pd, joblib
 from scipy.stats import spearmanr
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCR="/private/tmp/claude-501/-Users-digant-Trading-View/e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad"
+SCR=os.environ.get("LF_SCRATCH", os.path.join(ROOT,"state","scratch"))
 DS=os.path.join(ROOT,"data","dataset_swing.parquet")
 art=joblib.load(os.path.join(ROOT,"models","final_y_p5_h10.joblib"))
 feats=art["feats"]; mdl=art["model"]

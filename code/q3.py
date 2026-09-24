@@ -1,6 +1,6 @@
 """Q3 — good business (leaders near highs) vs beaten-down / turnaround, defined from price data."""
-import sys, numpy as np, pandas as pd
-sys.path.insert(0, "<project root>/swing-odds-model/code")
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from q_common import *
 
 df = load(["px_52wh", "px_ath", "px_sma50", "px_sma200", "rs_1m", "rs_3m", "rs_6m", "accel",

@@ -19,7 +19,7 @@ PANEL = os.path.join(TV, "growth-model", "data", "ohlcv_repaired.parquet")
 BENCH = os.path.join(TV, "sp500-dashboard", "data", "benchmarks.parquet")
 DS_PATH = os.path.join(ROOT, "data", "dataset_swing.parquet")
 PRED_DIR = os.path.join(ROOT, "validation", "wf_preds")
-SCRATCH = "/private/tmp/claude-501/-Users-digant-Trading-View/e3e4da9c-ffdd-494d-888f-484543babb4d/scratchpad"
+SCRATCH = os.environ.get("LF_SCRATCH", os.path.join(ROOT, "state", "scratch"))
 os.makedirs(SCRATCH, exist_ok=True)
 CACHE = os.path.join(SCRATCH, "b_panel_2015.npz")
 
