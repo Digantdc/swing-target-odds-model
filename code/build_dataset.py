@@ -363,7 +363,8 @@ meta = {"built": time.strftime("%Y-%m-%d %H:%M"), "rows": int(len(ds)), "matured
         "base_rates_by_year": {str(y): {c: float(g[c].mean()) for c in ["y_p3_h5", "y_p5_h10", "y_p10_h14", "y_p5_h10_fix5"]} for y, g in m.groupby(m.fdate.dt.year)},
         "plan_ret_mean_by_year": {str(y): {c: float(g[c].mean()) for c in ["plan_ret_p3_h5", "plan_ret_p5_h10", "plan_ret_p10_h14"]} for y, g in m.groupby(m.fdate.dt.year)},
         "cost_roundtrip": COST, "stop_mult_atr": STOP_MULT, "entry": "next session open (O1)", "step_days": STEP, "daily_from": DAILY_FROM,
-        "source_panel": os.path.join(GM, "ohlcv_repaired.parquet"), "smoke": SMOKE,
+        # project-relative placeholder, never the machine's absolute path: this file is committed (backup scrub guard)
+        "source_panel": "<project root>/" + os.path.relpath(os.path.join(GM, "ohlcv_repaired.parquet"), ROOT), "smoke": SMOKE,
         "code_hash": __import__("subprocess").run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip() or "untracked",
         "builder_md5": __import__("hashlib").md5(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:10]}
 json.dump(meta, open(os.path.join(ROOT, "results", "dataset_meta_smoke.json" if SMOKE else "dataset_meta.json"), "w"), indent=1, default=str)

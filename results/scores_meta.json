@@ -1,23 +1,23 @@
 {
- "as_of": "2026-09-23",
- "scored": 2906,
- "screen_pass": 2236,
- "floored": 2329,
+ "as_of": "2026-10-02",
+ "scored": 2892,
+ "screen_pass": 2203,
+ "floored": 2323,
  "champion": "logit_rank",
  "kind": "logit",
  "n_feats": 89,
- "train_rows": 2609422,
- "train_through": "2026-09-02",
+ "train_rows": 2612319,
+ "train_through": "2026-09-09",
  "regime": {
-  "ew_r_63d": 0.012524247169494629,
-  "breadth_200": 0.471446692943573,
-  "vix": 15.180000305175781
+  "ew_r_63d": -0.031059563159942627,
+  "breadth_200": 0.43869122862815857,
+  "vix": 15.3100004196167
  },
- "ts": "2026-09-24 11:11",
+ "ts": "2026-10-03 15:55",
  "quick": false,
  "insample": {
-  "auc": 0.6960277434878356,
-  "n": 521885,
+  "auc": 0.696091779899436,
+  "n": 522464,
   "note": "in-sample (training rows, every 5th) \u2014 compare with the walk-forward OOS AUC"
  }
 }
