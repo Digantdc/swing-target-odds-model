@@ -15,6 +15,13 @@
   "output": "Shadow-scored daily list (NOT a candidate list \u2014 rank \u2248 ATR%); lift bands; plan-design evidence",
   "method_name": "Logistic on ranks",
   "inputs_short": "89 rank-normalised price/volume/regime",
+  "features": [
+   "ATR% rank",
+   "Realised volatility (10\u2013252d)",
+   "Momentum returns (1d\u201312m)",
+   "Market regime: breadth, VIX",
+   "Distance below 52w / all-time high"
+  ],
   "output_short": "Negative result \u00b7 shadow list \u00b7 plan evidence",
   "horizon": "10 sessions",
   "universe": "US listings \u2265$10M/day, \u2265$5, \u22656m listed (~2,300 names); trained on \u2265$2M/day incl. 241 recovered delistings",
@@ -41,6 +48,10 @@
    "face": "Outputs"
   }
  },
+ "perf_class": "ranker",
+ "horizon_sessions": 10,
+ "benchmark": "SPY",
+ "target_return": null,
  "status": "validated \u2014 NOT FIT for the stated use (shadow scoring only)",
  "owner": "Digant",
  "created": "2026-09-07",
@@ -149,6 +160,12 @@
    "Structural (V-01): with a fixed +5% target and a volatility-scaled stop, break-even p* = S/(T+S) rises with volatility faster than the hit rate; P(hit) is below break-even in all ten ATR deciles \u2014 no learner on this label can pay."
   ],
   "testing": "Walk-forward per year 2016\u20132025 + acceptance window; benchmarks and 31 challengers on identical folds; feature audit (univariate IC with CIs, clusters/VIF, PSI, decile tables, inside-ATR-tercile control, segmentation); book backtest (7\u00d7$8k, cooldown, sector cap) with sensitivity grid, scenarios, month-block Monte Carlo, deflated Sharpe; CSCV PBO 0.3142857142857143; calibration by decile per year; re-plan of the picks under 13 exit plans; block knock-outs.",
+  "period": {
+   "train": "1998-01\u21922025-08",
+   "test": "2016-01\u21922025-08",
+   "oos": "walk-forward yearly",
+   "as_of": "2026-09-08"
+  },
   "performance": {
    "headline": [
     [
@@ -171,6 +188,66 @@
      "Best exit plan for these picks (re-plan)",
      "time_c14: +2.57%"
     ]
+   ],
+   "standard": [
+    {
+     "key": "rank_ic",
+     "value": -0.0266,
+     "unit": "",
+     "ci": null,
+     "vs": "ATR% rank \u22120.0291",
+     "window": "WF 2016\u201325 \u00b7 \u2265$10M/day",
+     "source": "docs/DEV_M-021_v1.md \u00a710; results/walkforward_swing.json (logit_rank, pooled.floored.ic)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "excess_h",
+     "value": 1.03,
+     "unit": "pp",
+     "ci": null,
+     "vs": "ATR% rank +0.74",
+     "window": "WF 2016\u201325 \u00b7 top-10 \u00b7 gross",
+     "source": "results/walkforward_swing.json (logit_rank, pooled.floored.top10.rel_mean = open\u2192close-10 minus SPY, code/wf_swing.py)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "precision_k",
+     "value": 71.02,
+     "unit": "%",
+     "ci": [
+      69.08,
+      72.7
+     ],
+     "vs": 36.97,
+     "window": "WF 2016\u201325 \u00b7 top-10 \u00b7 +5% before stop",
+     "source": "docs/DEV_M-021_v1.md \u00a710; results/walkforward_swing.json (logit_rank, pooled.floored.top10)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 607,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "WF 2016\u201325 \u00b7 scoring dates",
+     "source": "results/walkforward_swing.json (logit_rank, pooled.floored.top10.days)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "hit_h",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "docs/DEV_M-021_v1.md \u00a710",
+     "measurable": false,
+     "reason": "share beating SPY not recorded"
+    }
    ],
    "table": [
     {
