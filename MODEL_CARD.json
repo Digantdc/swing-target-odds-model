@@ -1016,5 +1016,69 @@
    ],
    "key": "as_of"
   }
+ },
+ "monitoring": {
+  "psi_max": 0.1712,
+  "status": "watch",
+  "as_of": "2026-10-15",
+  "source": "web/data/model_monitor.json"
+ },
+ "explain": {
+  "method": "|coefficient x feature s.d.| of the saved logistic pipeline (StandardScaler -> LogisticRegression); inputs are within-date ranks; direction = coefficient sign, conditional on the other inputs",
+  "note": "identical after the within-date rank transform, so the L2 penalty splits one weight between them: atr_pct14 = cs_atr_rank; cs_dv_rank = log_dv20",
+  "as_of": "2026-10-16",
+  "fit": "models/final_y_p5_h10.joblib (C=0.05, trained through 2026-09-25, 2,620,993 rows)",
+  "features": [
+   {
+    "name": "amihud_21",
+    "importance": 0.310373,
+    "direction": "+"
+   },
+   {
+    "name": "newhigh_share",
+    "importance": 0.219014,
+    "direction": "\u2212"
+   },
+   {
+    "name": "ew_vol_21",
+    "importance": 0.214702,
+    "direction": "+"
+   },
+   {
+    "name": "rvol_252",
+    "importance": 0.193601,
+    "direction": "+"
+   },
+   {
+    "name": "rvol_21",
+    "importance": 0.185745,
+    "direction": "\u2212"
+   },
+   {
+    "name": "cs_atr_rank",
+    "importance": 0.179197,
+    "direction": "+"
+   },
+   {
+    "name": "atr_pct14",
+    "importance": 0.179197,
+    "direction": "+"
+   },
+   {
+    "name": "log_dv20",
+    "importance": 0.149397,
+    "direction": "+"
+   },
+   {
+    "name": "cs_dv_rank",
+    "importance": 0.149397,
+    "direction": "+"
+   },
+   {
+    "name": "disp_21",
+    "importance": 0.113183,
+    "direction": "+"
+   }
+  ]
  }
 }
