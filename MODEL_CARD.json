@@ -26,8 +26,8 @@
   "horizon": "10 sessions",
   "universe": "US listings \u2265$10M/day, \u2265$5, \u22656m listed (~2,300 names); trained on \u2265$2M/day incl. 241 recovered delistings",
   "used_for": [
-   "Plan-design evidence for the 25% momentum sleeve (no position use)",
-   "Model Hub \u00b7 Outputs"
+   "Retired 2026-10-26 (D-007): record only \u2014 its 33 vintages stay on the Model Hub as the evidence behind NOT FIT",
+   "Plan-design evidence for the 25% momentum sleeve (no position use)"
   ],
   "perf": [
    [
@@ -52,7 +52,17 @@
  "horizon_sessions": 10,
  "benchmark": "SPY",
  "target_return": null,
- "status": "validated \u2014 NOT FIT for the stated use (shadow scoring only)",
+ "status": "retired 2026-10-26 (owner decision D-007) \u2014 NOT FIT; shadow job stopped, 33 vintages kept as the record",
+ "retired": {
+  "date": "2026-10-26",
+  "by": "Digant (owner)",
+  "decision": "D-007",
+  "reason": "Validated NOT FIT (2026-09-08) and no pre-registered stop rule was waiting on more data; the daily shadow job spent nightly minutes and Hub attention on a model the evidence had already judged.",
+  "status_before": "validated \u2014 NOT FIT for the stated use (shadow scoring only)",
+  "job": "launchd com.digant.swingodds.daily (09:05 / 11:05 SGT, code/run_daily.sh) booted out 2026-10-26; plist kept at ~/Library/LaunchAgents/retired/com.digant.swingodds.daily.plist",
+  "record": "33 vintages 2026-09-04 \u2192 2026-10-23 in sp500-dashboard data/model_outputs.json + data/model_tracking/M-021.json; monitoring history in results/monitoring/history.jsonl. Nothing deleted.",
+  "live_at_retirement": "10-session excess vs SPY \u22121.52pp (Newey\u2013West s.e. 0.77, naive 0.35) over 23 matured vintages; beat-SPY share 17.4%; rank IC \u22120.11 (Model Hub feed built 2026-10-23)"
+ },
  "owner": "Digant",
  "created": "2026-09-07",
  "version": "v1",
@@ -83,12 +93,12 @@
   "override": null
  },
  "frequency": {
-  "scoring": "daily",
-  "scoring_note": "code/run_daily.sh after the dashboard's 06:15 SGT settled-close refresh (09:05 SGT, retry 11:05); list is for the NEXT US open",
+  "scoring": "n/a",
+  "scoring_note": "retired 2026-10-26 (D-007): the 09:05 / 11:05 SGT shadow job is booted out; no new vintages are scored",
   "data_refresh": "daily",
-  "retrain": "quarterly",
+  "retrain": "n/a (retired)",
   "revalidation": "12m",
-  "monitoring": "daily freshness/coverage/stability + settled 10-session outcomes"
+  "monitoring": "none (retired 2026-10-26); the last monitoring block and results/monitoring/history.jsonl stay as the record"
  },
  "materiality": {
   "rating": "Medium",

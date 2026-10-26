@@ -1,4 +1,9 @@
 # SWING-ODDS-MODEL (M-021) PROJECT STATE — resume protocol
+
+**RETIRED 2026-10-26 (owner decision D-007).** NOT FIT since 2026-09-08; the daily shadow job
+(launchd `com.digant.swingodds.daily`, 09:05/11:05 SGT) is booted out and its plist kept at
+`~/Library/LaunchAgents/retired/`. The 33 vintages (2026-09-04 → 2026-10-23) stay in the cockpit's
+`data/model_outputs.json` as the record. Do not re-enable without a new owner decision.
 Read SPEC.md first. Resume = read this file, continue the first unchecked item. Never replay a transcript;
 long jobs are detached (nohup) with markers under state/; lane agents write only state/LANE_*.md.
 

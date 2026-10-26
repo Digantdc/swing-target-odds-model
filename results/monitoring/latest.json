@@ -59,7 +59,7 @@
   "vix": 19.450000762939453
  },
  "champion": "logit_rank",
- "ts": "2026-10-25 11:05",
+ "ts": "2026-10-26 11:05",
  "triggers": {
   "stale": "RED: do not trade the list",
   "coverage<90%": "AMBER: inspect the panel refresh",
